@@ -1,6 +1,7 @@
 #include "types.h"
 #include "utils.h"
 #include <stdio.h>
+
 /**
  * Clearing buff terminal function
  */

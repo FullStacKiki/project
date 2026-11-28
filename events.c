@@ -15,7 +15,8 @@
  * need to rand()%6 + 1 every time.
  */
 int RollingDice() {
-  srand(NULL) DiceRoll = rand() % 6 + 1;
+  srand(NULL);
+  DiceRoll = rand() % 6 + 1;
   return DiceRoll;
 }
 
