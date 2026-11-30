@@ -1,0 +1,7 @@
+*.exe
+*.o
+.DS_Store
+map
+test_map
+a.out
+game
