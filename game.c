@@ -98,8 +98,116 @@ void cheat_menu(Gameplay *Settings) {
     }
   }
 }
+void evening(Gameplay *Settings, Team *head) {
+  u8 option = 0;
+  clear_screen();
+  printf("========== EVENING ==========\n");
+  printf("The sun set on Day %d \n", Settings->days);
+  i32 i = 1;
+  printf("\n");
+  for (Team *curr = head; curr != NULL; curr = curr->next) {
+    if (curr->Castaway_health > 0) {
+      if (Settings->Food == 0 && Settings->Water == 0) {
+        curr->Castaway_health = curr->Castaway_health - 4;
+        if (curr->Castaway_health == 0) {
+          curr->Castaway_health = 0;
+          printf("  Castaway %d did not survived the night \n",
+                 curr->Castaway_Id);
+        } else {
+          printf("  Castaway %d has nothing to eat and to drink, health "
+                 "(%d -> "
+                 "%d) \n",
+                 curr->Castaway_Id, curr->Castaway_health + 4,
+                 curr->Castaway_health);
+        }
 
-void gathering(Gameplay *Settings, Team *head) {
+      } else if (Settings->Water == 0) {
+        curr->Castaway_health = curr->Castaway_health - 2;
+        Settings->Food = Settings->Food - 1;
+        if (Settings->Food < 0) {
+          Settings->Food = 0;
+        }
+        if (curr->Castaway_health <= 0) {
+          printf("  Castaway %d did not survived the night \n",
+                 curr->Castaway_Id);
+        } else {
+          printf("  Castaway %d eats, but there's no water, health (%d -> "
+                 "%d)\n",
+                 curr->Castaway_Id, curr->Castaway_health + 2,
+                 curr->Castaway_health);
+        }
+      } else if (Settings->Food == 0) {
+        curr->Castaway_health = curr->Castaway_health - 2;
+        Settings->Water = Settings->Water - 1;
+        if (curr->Castaway_health == 0) {
+          printf("  Castaway %d did not survived the night\n",
+                 curr->Castaway_Id);
+        } else {
+          printf("  Castaway %d drinks, but there's no more food, health "
+                 "(%d -> "
+                 "%d)\n",
+                 curr->Castaway_Id, curr->Castaway_health + 2,
+                 curr->Castaway_health);
+        }
+      } else {
+        Settings->Food = Settings->Food - 1;
+        Settings->Water = Settings->Water - 1;
+        printf("  Castaway %d eats and drinks \n", curr->Castaway_Id);
+      }
+    }
+  }
+  printf("\n");
+  if (Settings->Fishing_rod == 1) {
+    Settings->Food = Settings->Food + 1;
+    printf("Fishing Net: +1 food \n");
+  } else if (Settings->Fishing_rod == 0) {
+    printf("Fishing Net not achieved yet! \n");
+  }
+  if (Settings->Cistern == 1) {
+    Settings->Water = Settings->Water + 1;
+    printf("Cistern: +1 water \n");
+  } else if (Settings->Cistern == 0) {
+    printf("Cistern not achieved yet! \n");
+  }
+  printf("\n");
+  printf("Storehouse: %d Food | %d Water \n", Settings->Food, Settings->Water);
+  printf("Press any key to enter Day %d ...", Settings->days + 1);
+  scanf(" %c", &option);
+  Settings->days = Settings->days + 1;
+  clear_screen();
+}
+
+void rest(Gameplay *Settings, Team *head) {
+  clear_screen();
+  u8 option = 0;
+  printf("======== REST ========= \n");
+  printf("\n");
+  for (Team *curr = head; curr != NULL; curr = curr->next) {
+    if (curr->Castaway_health == 10) {
+      printf("Castaway %d: %d -> 10 (already full)\n", curr->Castaway_Id,
+             curr->Castaway_health);
+    } else if (curr->Castaway_health < 10) {
+      if ((curr->Castaway_health + 3) >= 10) {
+        printf("Castaway %d: %d -> 10 \n", curr->Castaway_Id,
+               curr->Castaway_health);
+        curr->Castaway_health = 10;
+      } else if (curr->Castaway_health > 0) {
+        printf("Castaway %d: %d -> %d \n", curr->Castaway_Id,
+               curr->Castaway_health, curr->Castaway_health + 3);
+        curr->Castaway_health = curr->Castaway_health + 3;
+      }
+    } else if (curr->Castaway_health == 0) {
+      printf("Castaway %d is dead, he cannot be rianimated! \n",
+             curr->Castaway_Id);
+    }
+  }
+  printf("\n");
+  printf("Press any key to go to the evening...");
+  scanf(" %c", &option);
+  evening(Settings, head);
+}
+
+void storehouse(Gameplay *Settings, Team *head) {
   u8 exit = 0;
   b8 storehouse = true;
   while (storehouse) {
@@ -148,6 +256,60 @@ void gathering(Gameplay *Settings, Team *head) {
   }
 }
 
+void gathering(Gameplay *Settings, Team *head) {
+  i32 tempfood = Settings->Food;
+  i32 tempwater = Settings->Water;
+  i32 tempwood = Settings->Wood;
+  u8 option = 0;
+  printf("============ GATHERING ============\n");
+  printf("The team searches around the camp... \n\n");
+  for (Team *curr = head; curr != NULL; curr = curr->next) {
+    if (curr->Castaway_health > 0) {
+      i32 diceRolled = (rand() % 6) + 1;
+      if (curr->Castaway_health > 3) {
+        if (diceRolled == 1) {
+          curr->Castaway_health = curr->Castaway_health - 2;
+          printf("  Castaway %d, rolled %d: gets hurt, -2 health (%d -> "
+                 "%d) \n",
+                 curr->Castaway_Id, diceRolled, curr->Castaway_health + 2,
+                 curr->Castaway_health);
+        } else if (diceRolled == 2) {
+          Settings->Wood = Settings->Wood + 2;
+          printf("  Castaway %d, rolled %d: +2 wood \n", curr->Castaway_Id,
+                 diceRolled);
+        } else if (diceRolled == 3) {
+          Settings->Food = Settings->Food + 2;
+          printf("  Castaway %d, rolled %d: +2 food \n", curr->Castaway_Id,
+                 diceRolled);
+        } else if (diceRolled == 4) {
+          Settings->Water = Settings->Water + 2;
+          printf("  Castaway %d, rolled %d: +2 water \n", curr->Castaway_Id,
+                 diceRolled);
+        } else if (diceRolled == 5) {
+          Settings->Food = Settings->Food + 1;
+          Settings->Water = Settings->Water + 1;
+          printf("  Castaway %d, rolled %d: +1 water, +1 food \n",
+                 curr->Castaway_Id, diceRolled);
+        } else if (diceRolled == 6) {
+          Settings->Food = Settings->Food + 2;
+          Settings->Water = Settings->Water + 2;
+          printf("  Castaway %d, rolled %d: +2 water, +2 food \n",
+                 curr->Castaway_Id, diceRolled);
+        }
+      } else {
+        printf("  Castaway %d is too weak to gather (%d health) \n",
+               curr->Castaway_Id, curr->Castaway_health);
+      }
+    }
+  }
+  printf("\nTotal: Food +%d | Water +%d | Wood +%d \n",
+         Settings->Food - tempfood, Settings->Water - tempwater,
+         Settings->Wood - tempwood);
+  printf("Press any key to move to the evening ");
+  scanf(" %c", &option);
+  evening(Settings, head);
+}
+
 void game(Gameplay *Settings, Team *head) {
   b8 game = true;
   i32 choice = 0;
@@ -181,9 +343,17 @@ void game(Gameplay *Settings, Team *head) {
     scanf("%d", &choice);
     if (choice == 1) {
       clear_screen();
-    } else if (choice == 4) {
+    } else if (choice == 2) {
       clear_screen();
       gathering(Settings, head);
+    } else if (choice == 3) {
+      clear_screen();
+      rest(Settings, head);
+    } else if (choice == 4) {
+      clear_screen();
+      storehouse(Settings, head);
+    } else if (choice == 6) {
+      game = false;
     }
   }
 }
