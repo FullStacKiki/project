@@ -1,10 +1,90 @@
+#include "game.h"
 #include "types.h"
 #include "utils.h"
 #include <stdio.h>
-
+#include <unistd.h>
+/**
+ * Defining the constant of the cheat menu
+ */
+const u8 sos[] = "...---...";
 /**
  * Clearing buff terminal function
  */
-void clear_screen() { printf("\033[2J\033[2H"); }
-
-int main() {}
+void clear_screen() { printf("\033[2J\033[H"); }
+void cheat_menu() { printf("Cheats Menu: \n"); }
+void game() { printf("Game\n"); }
+/**
+ *Implementation of the menu
+ */
+i32 menu() {
+  /**
+   * Defining a bool type variable called cheats, if cheats is true then
+   * I can access the cheat menu;
+   * I create a counter that increment if the option[0] match sos[t],
+   * if the they match then I move the index of the Sos sequence to be the next
+   * digit
+   */
+  b8 cheats = false;
+  i32 counts = 0;
+  i32 t = 0;
+  /**
+   * Creating the an array that contains all the chars [max 32 char]
+   */
+  u8 option[32];
+  while (1) {
+    clear_screen();
+    /**
+     * Main Menu with scanf of the option
+     */
+    printf("Main Menu:\n");
+    printf("[1] New Game\n");
+    printf("[2] Credits\n");
+    if (cheats) {
+      printf("[3] Cheat Menu\n");
+      printf("[4] Quit\n");
+    } else {
+      printf("[3] Quit\n");
+    }
+    printf("Select one option: ");
+    scanf("%31s", option);
+    /**
+     * Condition to increase the counter and move the index of sos
+     * In case they are not equal we reset the counter and the index
+     */
+    if (option[0] == sos[t]) {
+      counts++;
+      t++;
+      if (counts == 9) {
+        cheats = true;
+      }
+    } else if (option[0] != sos[t]) {
+      counts = 0;
+      t = 0;
+    }
+    if (option[0] == '1') {
+      clear_screen();
+      game();
+    } else if (option[0] == '2') {
+      clear_screen();
+      credit();
+    }
+    if (cheats) {
+      if (option[0] == '3') {
+        clear_screen();
+        cheat_menu();
+      } else if (option[0] == '4') {
+        clear_screen();
+        return 0;
+      }
+    } else {
+      if (option[0] == '3') {
+        clear_screen();
+        return 0;
+      }
+    }
+  }
+}
+int main() {
+  menu();
+  return 0;
+}

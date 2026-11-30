@@ -1,8 +1,9 @@
-#ifndef UTILS_H
-#define UTILS_H
 /**
  *Importing stdlib for malloc
  */
+#include "utils.h"
+
+#include <stdbool.h>
 #include <stdlib.h>
 
 /**
@@ -29,5 +30,3 @@ void InitializeGameplay(void) {
   Settings->Reveal_final = false;
   Settings->Reveal_map = false;
 }
-
-#endif

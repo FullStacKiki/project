@@ -1,3 +1,5 @@
+#ifndef TEAM_H
+#define TEAM_H
 /**
  *Importing basic libraries for Struct
  */
@@ -17,6 +19,7 @@ typedef struct Team {
   struct Team *next;
 } Team;
 
-Team *InitializeTeam(*Settings);
-void RemoveCastaway(*Settings, head, Expedition_Castaway);
-void AddCastaway(*Settings, head);
+Team *InitializeTeam(Gameplay *Settings);
+void RemoveCastaway(Gameplay *Settings, Team *head, i32 Expedition_Castaway);
+void AddCastaway(Gameplay *Settings, Team *head);
+#endif

@@ -1,5 +1,9 @@
-#ifndef EVENTS_H
-#define EVENTS_H
+#include "events.h"
+#include <stdbool.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <time.h>
+#include <unistd.h>
 /**
  * Defining Combat constants
  */
@@ -10,41 +14,46 @@
 #define LEECHES 2
 #define JAGUAR_FATAL 4
 #define JAGUAR_DAMAGE 4
+
 /**
  * Creating a Rolling Dice function so we don't
  * need to rand()%6 + 1 every time.
  */
-int RollingDice() {
-  srand(NULL);
-  DiceRoll = rand() % 6 + 1;
+i32 RollingDice() {
+  srand(time(NULL));
+  i32 DiceRoll = rand() % 6 + 1;
   return DiceRoll;
 }
 
 /**
  * Creating the beach event when someone enters the beach
  */
-void beach(Gameplay *Settings, Team head, Expedition_Castaway) {
+void beach(Gameplay *Settings, Team head, i32 Expedition_Castaway) {
   i32 DiceRoll = RollingDice();
   switch (DiceRoll) {
-  case 1:
+  case 1: {
     printf("The Castaway enters the beach and has fun playing with the sand "
            "and sea shells\n");
     break;
-  case 2:
+  }
+  case 2: {
     Settings->Food = Settings->Food + 2;
     printf("The Castaway enters the beach and catches a crab + 2 food!\n");
     break;
-  case 3:
+  }
+  case 3: {
     Settings->Wood = Settings->Wood + 2;
     printf("The Castaway enters the beach and finds a driftwood: + 2 wood!\n");
     break;
-  case 4:
+  }
+  case 4: {
     Settings->Rope = Settings->Rope + 1;
     Settings->Wood = Settings->Wood + 1;
     printf("The Castaway enters the beach and finds a floating barrel: + 1 "
-           "rope, + 1 food!\n");
+           "rope, + 1 wood!\n");
     break;
-  case 5:
+  }
+  case 5: {
     i32 Damage = RollingDice();
     Expedition_Castaway->Castaway_health =
         Expedition_Castaway->Castaway_health - Damage;
@@ -59,29 +68,33 @@ void beach(Gameplay *Settings, Team head, Expedition_Castaway) {
       Expedition = false;
     }
     break;
-  default:
+  }
+  default: {
     AddCastaway(*Settings, head);
     printf("Castaway enters the beach and finds another Survivor: + 1 "
            "Castaway!\n");
     break;
   }
+  }
 }
 /**
  * Forest event implementation
  */
-void forest(Gameplay *Settings, Team head, Expedition_Castaway) {
+void forest(Gameplay *Settings, Team head, i32 Expedition_Castaway) {
   i32 RollDice = RollingDice();
   switch (RollDice) {
-  case 1:
+  case 1: {
     Settings->Food = Settings->Food + 2;
     printf("Castaway enters the forest and finds some fruit tree: + 2 food!\n");
     break;
-  case 2:
+  }
+  case 2: {
     Settings->Wood = Settings->Wood + 3;
     printf(
         "Castaway enters the forest and finds some fallen logs: + 3 wood!\n");
     break;
-  case 3:
+  }
+  case 3: {
     i32 Coin_flip = rand() % 2 + 1;
     if (Coin_flip == 1) {
       printf("Castaway enters the forests and finds some monkeys, but they ran "
@@ -92,7 +105,8 @@ void forest(Gameplay *Settings, Team head, Expedition_Castaway) {
              "your food!\n");
     }
     break;
-  case 4:
+  }
+  case 4: {
     i32 TotalDamage = 0;
     i32 EscapeDice = RollingDice();
     while (EscapeDice < BOAR_FATAL) {
@@ -112,7 +126,8 @@ void forest(Gameplay *Settings, Team head, Expedition_Castaway) {
              Expedition_Castaway->Castaway_health);
     }
     break;
-  case 5:
+  }
+  case 5: {
     i32 EscapeDice = RollingDice();
     i32 TotalDamage = 0;
     while (EscapeDice < SNAKE_FATAL) {
@@ -132,7 +147,8 @@ void forest(Gameplay *Settings, Team head, Expedition_Castaway) {
              Expedition_Castaway->Castaway_health);
     }
     break;
-  default:
+  }
+  default: {
     Settings->Wood = Settings->Wood + 1;
     Expedition_Castaway->Castaway_health =
         Expedition_Castaway->Castaway_health - 2;
@@ -148,14 +164,31 @@ void forest(Gameplay *Settings, Team head, Expedition_Castaway) {
     }
     break;
   }
+  }
 }
 /**
  * Implementing the swamp
  */
-void swamp(Gameplay *Settings, Team head, Expedition_Castaway) {
-  i32 Rolldice = RollingDice();
+void swamp(Gameplay *Settings, Team head, i32 Expedition_Castaway) {
+  i32 RollDice = RollingDice();
   switch (RollDice) {
-  case 1:
+  case 1: {
+    Expedition_Castaway->Castaway_health =
+        Expedition_Castaway->Castaway_health - LEECHES;
+    if (Expedition_Castaway->Castaway_health <= 0) {
+      RemoveCastaway(*Settings, head, Expedition_Castaway);
+      printf("The Castaway enters the swamp, but could not survive the damage "
+             "of the leeches!\n");
+      expedition = false;
+    } else {
+      printf("The Castaway enters the swamp and find some leeches, health(%d "
+             "-> %d)!\n",
+             Expedition_Castaway->Castaway_health + LEECHES,
+             Expedition_Castaway->Castaway_health);
+    }
+    break;
+  }
+  case 2: {
     Expedition_Castaway->Castaway_health =
         Expedition_Castaway->Castaway_health - LEECHES;
     if (Expedition_Castaway->Castaway_health <= 0) {
@@ -170,31 +203,18 @@ void swamp(Gameplay *Settings, Team head, Expedition_Castaway) {
              Expedition_Castaway->Castaway_health);
     }
     break;
-  case 2:
-    Expedition_Castaway->Castaway_health =
-        Expedition_Castaway->Castaway_health - LEECHES;
-    if (Expedition_Castaway->Castaway_health <= 0) {
-      RemoveCastaway(*Settings, head, Expedition_Castaway);
-      printf("The Castaway enters the swamp, but could not survive the damage "
-             "of the leeches!\n");
-      expedition = false;
-    } else {
-      printf("The Castaway enters the swamp and find some leeches, health(%d "
-             "-> %d)!\n",
-             Expedition_Castaway->health + LEECHES,
-             Expedition_Castaway->Castaway_health);
-    }
-    break;
-  default:
+  }
+  default: {
     Settings->Food = Settings->Food + 1;
     printf("The Castaway enters the swamp and finds some food: +1 Food!\n");
     break;
+  }
   }
 }
 /**
  * Implementation of the shipwreck event
  */
-void shiprwreck(Gameplay *Settings, Team head, Expedition_Castaway) {
+void shiprwreck(Gameplay *Settings, Team head, i32 Expedition_Castaway) {
   Expedition_Castaway->Castaway_health =
       Expedition_Castaway->Castaway_health - 2;
   if (Expedition_Castaway->Castaway_health <= 0) {
@@ -206,15 +226,15 @@ void shiprwreck(Gameplay *Settings, Team head, Expedition_Castaway) {
     Settings->Lighthouse_oil = true;
     Settings->Food = Settings->Food + 3;
     printf("The Castaway enters the shipwreck and after figthing the hull he "
-           "manages to get the Lighthouse oil and +1 wood!\n");
+           "manages to get the Lighthouse oil and +3 food!\n");
   }
 }
 
-b8 fibonacci_sequence(i32 FibonacciInt) {
+b8 tribonacci_sequence(i32 FibonacciInt) {
   i32 t_0 = 0;
   i32 t_1 = 0;
   i32 t_2 = 1;
-  t_i = 0;
+  i32 t_i = 0;
   b8 fibonacci = 0;
   while (t_i < 500) {
     t_i = t_2 + t_1 + t_0;
@@ -231,9 +251,9 @@ b8 fibonacci_sequence(i32 FibonacciInt) {
 /**
  * Implementation of the Coral Cave using the fibonacci sequence above
  */
-void Coral_Cave(Gameplay *Settings, Team head, Expedition_Castaway) {
+void Coral_Cave(Gameplay *Settings, Team head, i32 Expedition_Castaway) {
   i32 FibonacciInt = rand() % 500 + 1;
-  b8 fibonacciBelong = fibonacci_sequence(FibonacciInt);
+  b8 fibonacciBelong = tribonacci_sequence(FibonacciInt);
   b8 option = 0;
   printf("Does the %d belong to the Fibonacci Sequence (Yes = 1, No = 0): ",
          FibonacciInt);
@@ -256,7 +276,7 @@ void Coral_Cave(Gameplay *Settings, Team head, Expedition_Castaway) {
 /**
  * Implementation of the Jaguar's Den
  */
-void Jaguar_Den(Gameplay *Setting, Team head, Expedition_Castaway) {
+void Jaguar_Den(Gameplay *Setting, Team head, i32 Expedition_Castaway) {
   i32 DiceRoll = RollingDice();
   i32 TotalDamage = 0;
   while (DiceRoll < JAGUAR_FATAL) {
@@ -267,7 +287,7 @@ void Jaguar_Den(Gameplay *Setting, Team head, Expedition_Castaway) {
       Expedition_Castaway->Castaway_health - TotalDamage;
   if (Expedition_Castaway->Castaway_health <= 0) {
     RemoveCastaway(*Settings, head, Expedition_Castaway);
-    pritnf("The Castaway enters the Jaguard's Den but could not survive the "
+    printf("The Castaway enters the Jaguard's Den but could not survive the "
            "fight!\n");
     expedition = false;
   } else {
@@ -279,4 +299,3 @@ void Jaguar_Den(Gameplay *Setting, Team head, Expedition_Castaway) {
            Expedition_Castaway->Castaway_health);
   }
 }
-#endif

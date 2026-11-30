@@ -1,17 +1,16 @@
-#ifndef TEAM_H
-#define TEAM_H
 /**
  * Importing necessary libraries or some other code blocks
  * e.g Stdlib (Malloc) and utils.c for *Settings data
  */
-#include "utils.c"
+#include "team.h"
+#include <stdbool.h>
 #include <stdlib.h>
 /**
  * Initializing Team Stats usign the Settings
  * This need to happen when the game starts so that the player
  * cannot modify anymore their number or hp.
  */
-Team *InitializeTeam(*Settings) {
+Team *InitializeTeam(Gameplay *Settings) {
   /**
    * Iterating to the number of castaways and assigning default values
    */
@@ -65,12 +64,10 @@ void AddCastaway(Gameplay *Settings, Team *head) {
       Team *Survivor = malloc(sizeof(Team));
       curr->next = Survivor;
       Survivor->next = NULL;
-      Survivor->Id = Default_castaway_number;
+      Survivor->Castaway_Id = Settings->Default_castaway_number;
       Survivor->Alive = true;
       Survivor->Castaway_health = 6;
       break;
     }
   }
 }
-
-#endif

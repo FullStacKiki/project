@@ -1,3 +1,5 @@
+#ifndef UTILS_H
+#define UTILS_H
 /**
  *Importing main libraries
  */
@@ -27,3 +29,4 @@ typedef struct Gameplay {
 } Gameplay;
 
 void InitializeGameplay(void);
+#endif
