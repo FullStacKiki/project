@@ -15,6 +15,7 @@ Gameplay *InitializeGameplay(void) {
   Gameplay *Settings = malloc(sizeof(Gameplay));
   Settings->Default_castaway_number = 4;
   Settings->Default_castaway_health = 10;
+  Settings->days = 1;
   Settings->Food = 8;
   Settings->Water = 8;
   Settings->Rope = 0;

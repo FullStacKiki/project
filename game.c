@@ -11,7 +11,7 @@ void cheat_menu(Gameplay *Settings) {
   while (menu) {
     i32 option = 0;
     clear_screen();
-    printf("Cheat Menu\n\n");
+    printf("Cheat Menu\n");
     printf(">>CASTAWAY SETTINGS\n");
     printf("[1] Castaway health: %d\n", Settings->Default_castaway_health);
     printf("[2] Castaway number: %d\n\n", Settings->Default_castaway_number);
@@ -32,6 +32,7 @@ void cheat_menu(Gameplay *Settings) {
       printf("[8] Reveal Final: true\n");
     }
     printf("[9] Back to main menu\n");
+    printf("\n");
     printf("Select one of the options above: ");
     scanf("%d", &option);
     switch (option) {
@@ -95,6 +96,39 @@ void cheat_menu(Gameplay *Settings) {
       menu = false;
     }
     }
+  }
+}
+
+void game(Gameplay *Settings) {
+  b8 game = true;
+  i32 choice = 0;
+  i32 steps = 0;
+  i32 selected_castaway = 0;
+  while (game) {
+    clear_screen();
+    printf("Day %d of 30 | ", Settings->days);
+    printf("Castways Alive: %d | ", Settings->Default_castaway_number);
+    printf("Food %d | ", Settings->Food);
+    printf("Water %d | ", Settings->Water);
+    printf("Wood %d | ", Settings->Wood);
+    printf("Rope %d \n", Settings->Rope);
+    printf("Key items found: ");
+    if (Settings->Lighthouse_oil) {
+      printf(" Lighthouse Oil ");
+    } else if (Settings->Lighthouse_lens) {
+      printf(" Lighthouse Lens ");
+    } else if (Settings->Lighthouse_key) {
+      printf(" Lighthouse Key ");
+    }
+    printf("\nCamp Menu \n");
+    printf("[1] Go on an expedition \n");
+    printf("[2] Gather nearby resources \n");
+    printf("[3] Rest \n");
+    printf("[4] Storehouse and Team \n");
+    printf("[5] Workshop \n");
+    printf("[6] Quit \n");
+    printf("Select one of the menu options: ");
+    scanf("%d", &choice);
   }
 }
 #endif

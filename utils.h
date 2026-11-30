@@ -15,6 +15,7 @@
 typedef struct Gameplay {
   i32 Default_castaway_number;
   i32 Default_castaway_health;
+  i32 days;
   i32 Food;
   i32 Water;
   i32 Wood;

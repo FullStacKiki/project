@@ -1,3 +1,6 @@
+/**
+ *Importing necessary libraries
+ */
 #include "game.h"
 #include "types.h"
 #include "utils.h"
@@ -11,7 +14,6 @@ const u8 sos[] = "...---...";
  * Clearing buff terminal function
  */
 void credit() { printf("Hello\n"); }
-void game() { printf("Game\n"); }
 /**
  *Implementation of the menu
  */
@@ -50,23 +52,26 @@ i32 menu(Gameplay *Settings) {
      * Condition to increase the counter and move the index of sos
      * In case they are not equal we reset the counter and the index
      */
+    if (counts == 8) {
+      cheats = true;
+    }
     if (option[0] == sos[t]) {
       counts++;
       t++;
-      if (counts == 9) {
-        cheats = true;
-      }
     } else if (option[0] != sos[t]) {
       counts = 0;
       t = 0;
     }
     if (option[0] == '1') {
       clear_screen();
-      game();
+      game(Settings);
     } else if (option[0] == '2') {
       clear_screen();
       credit();
     }
+    /**
+     * Checking whether the cheats ar enabled
+     */
     if (cheats) {
       if (option[0] == '3') {
         clear_screen();
