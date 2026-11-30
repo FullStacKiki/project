@@ -2,6 +2,7 @@
  *Importing necessary libraries
  */
 #include "game.h"
+#include "team.h"
 #include "types.h"
 #include "utils.h"
 #include <stdio.h>
@@ -17,7 +18,7 @@ void credit() { printf("Hello\n"); }
 /**
  *Implementation of the menu
  */
-i32 menu(Gameplay *Settings) {
+i32 menu(Gameplay *Settings, Team *head) {
   /**
    * Defining a bool type variable called cheats, if cheats is true then
    * I can access the cheat menu;
@@ -64,7 +65,7 @@ i32 menu(Gameplay *Settings) {
     }
     if (option[0] == '1') {
       clear_screen();
-      game(Settings);
+      game(Settings, head);
     } else if (option[0] == '2') {
       clear_screen();
       credit();
@@ -75,7 +76,7 @@ i32 menu(Gameplay *Settings) {
     if (cheats) {
       if (option[0] == '3') {
         clear_screen();
-        cheat_menu(Settings);
+        cheat_menu(Settings, head);
       } else if (option[0] == '4') {
         clear_screen();
         return 0;
@@ -90,6 +91,7 @@ i32 menu(Gameplay *Settings) {
 }
 int main() {
   Gameplay *Settings = InitializeGameplay();
-  menu(Settings);
+  Team *head = NULL;
+  menu(Settings, head);
   return 0;
 }

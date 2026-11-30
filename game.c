@@ -99,11 +99,61 @@ void cheat_menu(Gameplay *Settings) {
   }
 }
 
-void game(Gameplay *Settings) {
+void gathering(Gameplay *Settings, Team *head) {
+  u8 exit = 0;
+  b8 storehouse = true;
+  while (storehouse) {
+    printf("=== STOREHOUSE & TEAM ===\n");
+    printf("\nTeam: \n");
+    for (Team *curr = head; curr != NULL; curr = curr->next) {
+      printf("  Castaway %d: %d/%d \n", curr->Castaway_Id,
+             curr->Castaway_health, Settings->Default_castaway_health);
+    }
+    printf("\nRESOURCES: Food %d | Water %d | Wood "
+           "%d | Rope %d  \n",
+           Settings->Food, Settings->Water, Settings->Wood, Settings->Rope);
+    printf("Key Items: ");
+    if (Settings->Lighthouse_oil == 0) {
+      printf("[] Oil, ");
+    } else if (Settings->Lighthouse_oil == 1) {
+      printf("[\u2714] Oil, ");
+    }
+    if (Settings->Lighthouse_lens == 0) {
+      printf("[] Lens, ");
+    } else if (Settings->Lighthouse_lens == 1) {
+      printf("[\u2714] Lens, ");
+    }
+    if (Settings->Lighthouse_key == 0) {
+      printf("[] Key ");
+    } else if (Settings->Lighthouse_key == 1) {
+      printf("[\u2714] Key");
+    }
+    printf("\n");
+    printf("Tools: ");
+    if (Settings->Fishing_rod == 0) {
+      printf("[] Fishing Net, ");
+    } else if (Settings->Fishing_rod == 1) {
+      printf("[\u2714] Fishing Net, ");
+    }
+    if (Settings->Cistern == 0) {
+      printf("[] Cistern ");
+    } else if (Settings->Cistern == 1) {
+      printf("[\u2714] Cistern ");
+    }
+    printf("\n");
+    printf("Press any key to go back... ");
+    scanf(" %c", &exit);
+    storehouse = false;
+    clear_screen();
+  }
+}
+
+void game(Gameplay *Settings, Team *head) {
   b8 game = true;
   i32 choice = 0;
   i32 steps = 0;
   i32 selected_castaway = 0;
+  head = InitializeTeam(Settings);
   while (game) {
     clear_screen();
     printf("Day %d of 30 | ", Settings->days);
@@ -129,6 +179,12 @@ void game(Gameplay *Settings) {
     printf("[6] Quit \n");
     printf("Select one of the menu options: ");
     scanf("%d", &choice);
+    if (choice == 1) {
+      clear_screen();
+    } else if (choice == 4) {
+      clear_screen();
+      gathering(Settings, head);
+    }
   }
 }
 #endif
