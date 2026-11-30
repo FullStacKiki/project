@@ -1,9 +1,100 @@
 #ifndef GAME_H
 #define GAME_H
+#include "team.h"
+#include "types.h"
+#include "utils.h"
 #include <stdio.h>
-void credit() { printf("Hello World;\n"); }
-// workshop
-// cheat menu
-// rest
-// evenin
+
+void clear_screen() { printf("\033[2J\033[H"); }
+void cheat_menu(Gameplay *Settings) {
+  b8 menu = true;
+  while (menu) {
+    i32 option = 0;
+    clear_screen();
+    printf("Cheat Menu\n\n");
+    printf(">>CASTAWAY SETTINGS\n");
+    printf("[1] Castaway health: %d\n", Settings->Default_castaway_health);
+    printf("[2] Castaway number: %d\n\n", Settings->Default_castaway_number);
+    printf(">>RESOURCES\n");
+    printf("[3] Food : %d\n", Settings->Food);
+    printf("[4] Water : %d\n", Settings->Water);
+    printf("[5] Wood : %d\n", Settings->Wood);
+    printf("[6] Rope : %d\n\n", Settings->Rope);
+    printf(">>GAME SETTINGS\n");
+    if (Settings->Reveal_map == 0) {
+      printf("[7] Reveal Map: false\n");
+    } else {
+      printf("[7] Reveal Map : true\n");
+    }
+    if (Settings->Reveal_final == 0) {
+      printf("[8] Reveal Final: false\n");
+    } else {
+      printf("[8] Reveal Final: true\n");
+    }
+    printf("[9] Back to main menu\n");
+    printf("Select one of the options above: ");
+    scanf("%d", &option);
+    switch (option) {
+    case 1: {
+      clear_screen();
+      printf("Insert new health stat: ");
+      scanf("%d", &Settings->Default_castaway_health);
+      break;
+    }
+    case 2: {
+      clear_screen();
+      printf("Insert amount of castways: ");
+      scanf("%d", &Settings->Default_castaway_number);
+      break;
+    }
+    case 3: {
+      clear_screen();
+      printf("Insert amount of food: ");
+      scanf("%d", &Settings->Food);
+      break;
+    }
+    case 4: {
+      clear_screen();
+      printf("Insert amount of water");
+      scanf("%d", &Settings->Water);
+      break;
+    }
+    case 5: {
+      clear_screen();
+      printf("Insert amount of wood: ");
+      scanf("%d", &Settings->Wood);
+      break;
+    }
+    case 6: {
+      clear_screen();
+      printf("Insert amount of rope: ");
+      scanf("%d", &Settings->Rope);
+      break;
+    }
+    case 7: {
+      i32 temp = 0;
+      clear_screen();
+      printf("Press [1] to enable or [0] to "
+             "disable: ");
+      if (scanf("%d", &temp) == 1) {
+        Settings->Reveal_map = temp;
+      }
+      break;
+    }
+    case 8: {
+      i32 temp = 0;
+      clear_screen();
+      printf("Press [1] to enable or [0] to "
+             "disable: ");
+      if (scanf("%d", &temp) == 1) {
+        Settings->Reveal_final = temp;
+      }
+      break;
+    }
+    case 9: {
+      menu = false;
+    }
+    }
+  }
+}
 #endif

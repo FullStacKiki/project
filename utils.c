@@ -11,7 +11,7 @@
  * Some of this values can be changed through the Cheat Menu or during the
  * Gameplay
  */
-void InitializeGameplay(void) {
+Gameplay *InitializeGameplay(void) {
   Gameplay *Settings = malloc(sizeof(Gameplay));
   Settings->Default_castaway_number = 4;
   Settings->Default_castaway_health = 10;
@@ -29,4 +29,5 @@ void InitializeGameplay(void) {
   Settings->Lighthouse_lens = false;
   Settings->Reveal_final = false;
   Settings->Reveal_map = false;
+  return Settings;
 }

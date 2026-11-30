@@ -1,2 +1,4 @@
 #include "types.h"
-void credit();
+#include "utils.h"
+void clear_screen();
+void cheat_menu(Gameplay *Settings);

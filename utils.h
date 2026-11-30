@@ -13,12 +13,12 @@
  * Gameplay conditions are initialized in the utils.c
  */
 typedef struct Gameplay {
-  i8 Default_castaway_number;
-  i8 Default_castaway_health;
-  i8 Food;
-  i8 Water;
-  i8 Wood;
-  i8 Rope;
+  i32 Default_castaway_number;
+  i32 Default_castaway_health;
+  i32 Food;
+  i32 Water;
+  i32 Wood;
+  i32 Rope;
   b8 Cistern;
   b8 Fishing_rod;
   b8 Lighthouse_key;
@@ -28,5 +28,5 @@ typedef struct Gameplay {
   b8 Reveal_map;
 } Gameplay;
 
-void InitializeGameplay(void);
+Gameplay *InitializeGameplay(void);
 #endif

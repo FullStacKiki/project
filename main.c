@@ -10,13 +10,12 @@ const u8 sos[] = "...---...";
 /**
  * Clearing buff terminal function
  */
-void clear_screen() { printf("\033[2J\033[H"); }
-void cheat_menu() { printf("Cheats Menu: \n"); }
+void credit() { printf("Hello\n"); }
 void game() { printf("Game\n"); }
 /**
  *Implementation of the menu
  */
-i32 menu() {
+i32 menu(Gameplay *Settings) {
   /**
    * Defining a bool type variable called cheats, if cheats is true then
    * I can access the cheat menu;
@@ -71,7 +70,7 @@ i32 menu() {
     if (cheats) {
       if (option[0] == '3') {
         clear_screen();
-        cheat_menu();
+        cheat_menu(Settings);
       } else if (option[0] == '4') {
         clear_screen();
         return 0;
@@ -85,6 +84,7 @@ i32 menu() {
   }
 }
 int main() {
-  menu();
+  Gameplay *Settings = InitializeGameplay();
+  menu(Settings);
   return 0;
 }
