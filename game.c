@@ -1,12 +1,13 @@
 #ifndef GAME_H
 #define GAME_H
+#include "game.h"
 #include "team.h"
 #include "types.h"
 #include "utils.h"
 #include <stdio.h>
 
 void clear_screen() { printf("\033[2J\033[H"); }
-void cheat_menu(Gameplay *Settings) {
+void cheat_menu(Gameplay *Settings, Team *head) {
   b8 menu = true;
   while (menu) {
     i32 option = 0;
@@ -274,15 +275,15 @@ void gathering(Gameplay *Settings, Team *head) {
                  curr->Castaway_Id, diceRolled, curr->Castaway_health + 2,
                  curr->Castaway_health);
         } else if (diceRolled == 2) {
-          Settings->Wood = Settings->Wood + 2;
+          Settings->Wood += GATHER_WOOD;
           printf("  Castaway %d, rolled %d: +2 wood \n", curr->Castaway_Id,
                  diceRolled);
         } else if (diceRolled == 3) {
-          Settings->Food = Settings->Food + 2;
+          Settings->Food += GATHER_FOOD;
           printf("  Castaway %d, rolled %d: +2 food \n", curr->Castaway_Id,
                  diceRolled);
         } else if (diceRolled == 4) {
-          Settings->Water = Settings->Water + 2;
+          Settings->Water += GATHER_WATER;
           printf("  Castaway %d, rolled %d: +2 water \n", curr->Castaway_Id,
                  diceRolled);
         } else if (diceRolled == 5) {
@@ -291,8 +292,8 @@ void gathering(Gameplay *Settings, Team *head) {
           printf("  Castaway %d, rolled %d: +1 water, +1 food \n",
                  curr->Castaway_Id, diceRolled);
         } else if (diceRolled == 6) {
-          Settings->Food = Settings->Food + 2;
-          Settings->Water = Settings->Water + 2;
+          Settings->Food += GATHER_FOOD;
+          Settings->Water += GATHER_WATER;
           printf("  Castaway %d, rolled %d: +2 water, +2 food \n",
                  curr->Castaway_Id, diceRolled);
         }
