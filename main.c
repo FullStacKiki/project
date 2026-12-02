@@ -7,6 +7,7 @@
 #include "utils.h"
 #include <stdio.h>
 #include <unistd.h>
+#include <time.h>
 /**
  * Defining the constant of the cheat menu
  */
@@ -19,6 +20,7 @@ void credit() { printf("Hello\n"); }
  *Implementation of the menu
  */
 i32 menu(Gameplay *Settings, Team *head) {
+  char *user = getenv("USER");
   /**
    * Defining a bool type variable called cheats, if cheats is true then
    * I can access the cheat menu;
@@ -29,6 +31,8 @@ i32 menu(Gameplay *Settings, Team *head) {
   b8 cheats = false;
   i32 counts = 0;
   i32 t = 0;
+  srand(time(NULL));
+  i32 id = rand() % 9000 + 1;
   /**
    * Creating the an array that contains all the chars [max 32 char]
    */
@@ -38,7 +42,7 @@ i32 menu(Gameplay *Settings, Team *head) {
     /**
      * Main Menu with scanf of the option
      */
-    printf("Main Menu:\n");
+    printf("Main Menu | Player id: %s%d \n", user, id);
     printf("[1] New Game\n");
     printf("[2] Credits\n");
     if (cheats) {

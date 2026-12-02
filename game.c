@@ -1,3 +1,6 @@
+/**
+ *Settings guards and importing main libraries and files.h
+ */ 
 #ifndef GAME_H
 #define GAME_H
 #include "game.h"
@@ -15,12 +18,7 @@ void cheat_menu(Gameplay *Settings, Team *head) {
   while (menu) {
     i32 option = 0;
     clear_screen();
-    printf("_________ .__                   __       _____                      \n" 
-           "\\_   ___ \\|  |__   ____ _____ _/  |__   /     \\   ____   ____  __ __ \n"
-           "/    \\  \\/|  |  \\_/ __ \\__  \\   __\\    /  \\ /  \\_/ __ \\ /    \\|  |  \\ \n"
-           "\\     \\___|  y  \\  ___/ / __ \\|  |    /    Y    \\  ___/|   |  \\  |  / \n"
-           " \\______ /___|  /\\___  >____   /__|    \\____|__  /\\___  >___|  /____/ \n"
-           "        \\/     \\/     \\/    \\/               \\/     \\/     \\/       \n");
+    printf("========== CHEATS MENU ===========");
     printf("In this settings page you're allowed to change some game settings.\n Once you start the game they'll be applied. \n\n");
     printf(">>CASTAWAY SETTINGS\n");
     printf("[1] Castaway health: %d\n", Settings->Default_castaway_health);
@@ -111,7 +109,7 @@ void cheat_menu(Gameplay *Settings, Team *head) {
 void evening(Gameplay *Settings, Team *head) {
   u8 option = 0;
   clear_screen();
-  printf("========== EVENING ==========\n");
+  printf("============ EVENING ============\n");
   printf("The sun set on Day %d \n", Settings->days);
   i32 i = 1;
   printf("\n");
@@ -190,7 +188,7 @@ void evening(Gameplay *Settings, Team *head) {
 void rest(Gameplay *Settings, Team *head) {
   clear_screen();
   u8 option = 0;
-  printf("======== REST ========= \n");
+  printf("=========== REST ============ \n");
   printf("\n");
   for (Team *curr = head; curr != NULL; curr = curr->next) {
     if (curr->Castaway_health == 10) {
@@ -221,7 +219,7 @@ void storehouse(Gameplay *Settings, Team *head) {
   u8 exit = 0;
   b8 storehouse = true;
   while (storehouse) {
-    printf("=== STOREHOUSE & TEAM ===\n");
+    printf("=========== STOREHOUSE & TEAM ===========\n");
     printf("\nTeam: \n");
     for (Team *curr = head; curr != NULL; curr = curr->next) {
       printf("  Castaway %d: %d/%d \n", curr->Castaway_Id,
