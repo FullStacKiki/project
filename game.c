@@ -133,7 +133,7 @@ void evening(Gameplay *Settings, Team *head) {
 
       } else if (Settings->Water == 0) {
         curr->Castaway_health = curr->Castaway_health - 2;
-        Settings->Food = Settings->Food - 1;
+        Settings->Food--;
         if (Settings->Food < 0) {
           Settings->Food = 0;
         }
@@ -148,7 +148,7 @@ void evening(Gameplay *Settings, Team *head) {
         }
       } else if (Settings->Food == 0) {
         curr->Castaway_health = curr->Castaway_health - 2;
-        Settings->Water = Settings->Water - 1;
+        Settings->Water--;
         if (curr->Castaway_health == 0) {
           printf("  Castaway %d did not survived the night\n",
                  curr->Castaway_Id);
@@ -160,21 +160,21 @@ void evening(Gameplay *Settings, Team *head) {
                  curr->Castaway_health);
         }
       } else {
-        Settings->Food = Settings->Food - 1;
-        Settings->Water = Settings->Water - 1;
+        Settings->Food--;
+        Settings->Water--;
         printf("  Castaway %d eats and drinks \n", curr->Castaway_Id);
       }
     }
   }
   printf("\n");
   if (Settings->Fishing_rod == 1) {
-    Settings->Food = Settings->Food + 1;
+    Settings->Food++;
     printf("Fishing Net: +1 food \n");
   } else if (Settings->Fishing_rod == 0) {
     printf("Fishing Net not achieved yet! \n");
   }
   if (Settings->Cistern == 1) {
-    Settings->Water = Settings->Water + 1;
+    Settings->Water++;
     printf("Cistern: +1 water \n");
   } else if (Settings->Cistern == 0) {
     printf("Cistern not achieved yet! \n");
@@ -183,7 +183,7 @@ void evening(Gameplay *Settings, Team *head) {
   printf("Storehouse: %d Food | %d Water \n", Settings->Food, Settings->Water);
   printf("Press any key to enter Day %d ...", Settings->days + 1);
   scanf(" %c", &option);
-  Settings->days = Settings->days + 1;
+  Settings->days++;
   clear_screen();
 }
 
@@ -296,8 +296,8 @@ void gathering(Gameplay *Settings, Team *head) {
           printf("  Castaway %d, rolled %d: +2 water \n", curr->Castaway_Id,
                  diceRolled);
         } else if (diceRolled == 5) {
-          Settings->Food = Settings->Food + 1;
-          Settings->Water = Settings->Water + 1;
+          Settings->Food++;
+          Settings->Water++;
           printf("  Castaway %d, rolled %d: +1 water, +1 food \n",
                  curr->Castaway_Id, diceRolled);
         } else if (diceRolled == 6) {
