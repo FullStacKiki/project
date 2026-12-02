@@ -504,11 +504,17 @@ static void press_key() {
 
 void expedition(Gameplay *Settings, Team *head, char mapa[MAP_SIZE][MAP_SIZE],
                 int visto[MAP_SIZE][MAP_SIZE]) {
+  clear_screen();
   i32 id;
   printf("Which castaway goes on the expedition? ");
   if (scanf("%d", &id) != 1) { // Modified: invalid input check
     clear_input();
     id = 0;
+  }
+  for(Team *curr = head; curr != NULL; curr = curr->next){
+    if(curr->Castaway_health > 0){
+      printf("Castaway %d: health (%d)", curr->Castaway_Id, curr->Castaway_health);
+    }
   }
   Team *castaway = head;
   while (castaway != NULL && !(castaway->Castaway_Id == id && castaway->Alive)) {
