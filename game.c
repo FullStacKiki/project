@@ -7,12 +7,21 @@
 #include <stdio.h>
 
 void clear_screen() { printf("\033[2J\033[H"); }
+/**
+ * Implementation of the cheat menu
+ */
 void cheat_menu(Gameplay *Settings, Team *head) {
   b8 menu = true;
   while (menu) {
     i32 option = 0;
     clear_screen();
-    printf("Cheat Menu\n");
+    printf("_________ .__                   __       _____                      \n" 
+           "\\_   ___ \\|  |__   ____ _____ _/  |__   /     \\   ____   ____  __ __ \n"
+           "/    \\  \\/|  |  \\_/ __ \\__  \\   __\\    /  \\ /  \\_/ __ \\ /    \\|  |  \\ \n"
+           "\\     \\___|  y  \\  ___/ / __ \\|  |    /    Y    \\  ___/|   |  \\  |  / \n"
+           " \\______ /___|  /\\___  >____   /__|    \\____|__  /\\___  >___|  /____/ \n"
+           "        \\/     \\/     \\/    \\/               \\/     \\/     \\/       \n");
+    printf("In this settings page you're allowed to change some game settings.\n Once you start the game they'll be applied. \n\n");
     printf(">>CASTAWAY SETTINGS\n");
     printf("[1] Castaway health: %d\n", Settings->Default_castaway_health);
     printf("[2] Castaway number: %d\n\n", Settings->Default_castaway_number);

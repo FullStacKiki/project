@@ -53,15 +53,15 @@ i32 menu(Gameplay *Settings, Team *head) {
      * Condition to increase the counter and move the index of sos
      * In case they are not equal we reset the counter and the index
      */
-    if (counts == 8) {
-      cheats = true;
-    }
     if (option[0] == sos[t]) {
       counts++;
       t++;
-    } else if (option[0] != sos[t]) {
+    } else{
       counts = 0;
       t = 0;
+    }
+    if (counts == 9) {
+      cheats = true;
     }
     if (option[0] == '1') {
       clear_screen();
