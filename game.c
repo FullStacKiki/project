@@ -405,12 +405,12 @@ void game(Gameplay *Settings, Team *head) {
  */
 i32 Workshop(Gameplay *Settings, Team *head) {
   i32 option;
-  printf("=== Workshop ===\n");
-  printf("1) Rope   - 2 Wood\n");
-  printf("2) Herbal infusion - 2 Food\n");
-  printf("3) Fishing Net - 2 Wood, 2 Rope\n");
-  printf("4) Cistern - 4 Wood, 1 Rope\n");
-  printf("Choose: ");
+  printf("========= WORKSHOP ==========\n");
+  printf("[1] Rope   - 2 Wood\n");
+  printf("[2] Herbal infusion - 2 Food\n");
+  printf("[3] Fishing Net - 2 Wood, 2 Rope\n");
+  printf("[4] Cistern - 4 Wood, 1 Rope\n");
+  printf("Select one of the options above: ");
   if (scanf("%d", &option) != 1) { // Modified: invalid input check
     clear_input();
     return 0;
