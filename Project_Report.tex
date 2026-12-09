@@ -27,13 +27,12 @@
 \maketitle
 
 \section{Code Structure}
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi dictum libero mi, vulputate mattis purus cursus eu. Integer sed tincidunt metus, malesuada laoreet magna. Mauris finibus sem in lectus consectetur, vulputate pellentesque est scelerisque.
+The game is written in C and split into modules, so that each file takes care of one part of the game. The headers only contain declarations, constants and structs, while the \texttt{.c} files contain the implementation. Everything is compiled together with \texttt{cc -Wall *.c -o game}.
 \\
 \\
-\begin{minipage}[t]{0.45\textwidth}
+\begin{minipage}[t]{0.40\textwidth}
 \dirtree{%
 .1 project\_folder/.
-.3 .git.
 .2 main.c.
 .2 game.c.
 .2 game.h.
@@ -46,24 +45,41 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi dictum libero mi,
 .2 types.h.
 .2 map.c.
 .2 map.h.
-.2 Doxygen.
+.2 Doxyfile.
 .2 Project\_Report.tex.
 }
 \end{minipage}
-\begin{minipage}[t]{0.55\textwidth}
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi dictum libero mi, vulputate mattis purus cursus eu. Integer sed tincidunt metus, malesuada laoreet magna. Mauris finibus sem in lectus consectetur, vulputate pellentesque est scelerisque. Ut nec vulputate risus, id viverra metus. Phasellus egestas ipsum ex, vel euismod leo ullamcorper a. Pellentesque sollicitudin massa eget lectus interdum, vel fermentum tellus varius. Phasellus mi nulla, interdum in purus ac, egestas aliquam metus. Maecenas tempor imperdiet sodales. Mauris suscipit purus velit, non dignissim lectus ultricies non. Fusce tristique nibh velit, ut elementum orci interdum rhoncus. Sed felis risus, pharetra nec convallis id, pharetra imperdiet augue. 
-\vspace{1.5cm}
+\begin{minipage}[t]{0.60\textwidth}
+\begin{itemize}
+\item \textbf{types.h}: short names for the integer types (\texttt{i32}, \texttt{u8}, \texttt{b8}, \dots).
+\item \textbf{utils}: the \texttt{Gameplay} struct with all the resources, items, days and cheat flags, and its initialization.
+\item \textbf{team}: the team of castaways as a linked list.
+\item \textbf{map}: generation and printing of the island and the functions that reveal tiles.
+\item \textbf{events}: what happens on each type of tile (beach, forest, swamp, shipwreck, Coral Cave, Jaguar's Den).
+\item \textbf{game}: the camp menu and its actions (expedition, gathering, rest, storehouse, workshop), the evening and the cheat menu.
+\item \textbf{main.c}: the main menu and the start of the program.
+\end{itemize}
 \end{minipage}
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi dictum libero mi, vulputate mattis purus cursus eu. Integer sed tincidunt metus, malesuada laoreet magna. Mauris finibus sem in lectus consectetur, vulputate pellentesque est scelerisque. Ut nec vulputate risus, id viverra metus. Phasellus egestas ipsum ex, vel euismod leo ullamcorper a. Pellentesque sollicitudin massa eget lectus interdum, vel fermentum tellus varius. Phasellus mi nulla, interdum in purus ac, egestas aliquam metus. Maecenas tempor imperdiet sodales. Mauris suscipit purus velit, non dignissim lectus ultricies non. Fusce tristique nibh velit, ut elementum orci interdum rhoncus. Sed felis risus, pharetra nec convallis id, pharetra imperdiet augue. Aenean eu ullamcorper nisi, id ullamcorper diam. Cras sodales tempus venenatis. Cras venenatis, ex in suscipit rhoncus, tellus metus dictum nisi, in dictum neque nunc vel diam. 
+
+The flow of the program is simple: \texttt{main} creates the \texttt{Gameplay} settings and shows the main menu. Starting a new game calls \texttt{game()}, which creates the team and the map and then loops on the camp menu. Every action of the day (expedition, gathering or rest) ends with the evening, where the castaways eat and drink and the day counter goes up.
 
 \section{Code Implementations}
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi dictum libero mi, vulputate mattis purus cursus eu. Integer sed tincidunt metus, malesuada laoreet magna. Mauris finibus sem in lectus consectetur, vulputate pellentesque est scelerisque. Ut nec vulputate risus, id viverra metus. Phasellus egestas ipsum ex, vel euismod leo ullamcorper a. Pellentesque sollicitudin massa eget lectus interdum, vel fermentum tellus varius. Phasellus mi nulla, interdum in purus ac, egestas aliquam metus. Maecenas tempor imperdiet sodales. Mauris suscipit purus velit, non dignissim lectus ultricies non. Fusce tristique nibh velit, ut elementum orci interdum rhoncus. Sed felis risus, pharetra nec convallis id, pharetra imperdiet augue. Aenean eu ullamcorper nisi, id ullamcorper diam. Cras sodales tempus venenatis. Cras venenatis, ex in suscipit rhoncus, tellus metus dictum nisi, in dictum neque nunc vel diam. 
+\textbf{Gameplay and team.} All the shared state (food, water, wood, rope, tools, lighthouse items, day and cheat flags) is stored in one \texttt{Gameplay} struct that is passed by pointer to every function. The castaways are a linked list, because the team can change during the game: a survivor can join on the beach and castaways can die. A dead castaway is not freed but marked with \texttt{Alive = false}, since the expedition still uses the node right after the event.
 
-\section{Division of the Project}
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi dictum libero mi, vulputate mattis purus cursus eu. Integer sed tincidunt metus, malesuada laoreet magna. Mauris finibus sem in lectus consectetur, vulputate pellentesque est scelerisque. Ut nec vulputate risus, id viverra metus. Phasellus egestas ipsum ex, vel euismod leo ullamcorper a. Pellentesque sollicitudin massa eget lectus interdum, vel fermentum tellus varius. Phasellus mi nulla, interdum in purus ac, egestas aliquam metus. Maecenas tempor imperdiet sodales. Mauris suscipit purus velit, non dignissim lectus ultricies non. Fusce tristique nibh velit, ut elementum orci interdum rhoncus. Sed felis risus, pharetra nec convallis id, pharetra imperdiet augue. Aenean eu ullamcorper nisi, id ullamcorper diam. Cras sodales tempus venenatis. Cras venenatis, ex in suscipit rhoncus, tellus metus dictum nisi, in dictum neque nunc vel diam. 
+\textbf{Map.} The island is a $9\times9$ matrix of characters (\texttt{mapa}) plus a second matrix (\texttt{visto}) that stores if a tile is hidden, revealed or visited. The border is beach, the inner tiles are chosen with a dice roll, the camp is in the center, the Coral Cave and the Jaguar's Den are at least 3 steps away from the camp, the Shipwreck and the Lighthouse are on the border and there is always at least one Spring. Visited tiles are printed in uppercase. The Hill reveals the 8 tiles around it, and the Path uses a recursive function that reveals all the connected paths. The map is generated once per game, so what has been discovered stays between days.
+
+\textbf{Expedition.} The player picks a castaway and has 8 steps to move with \texttt{w/a/s/d}. When the castaway steps on a tile for the first time, a \texttt{switch} on the tile type calls the right event. The Coral Cave, the Jaguar's Den and the Shipwreck stay open until their item is obtained, so the player can try again on a later visit. The expedition ends when the steps are over, when the player goes back to the camp or when the castaway dies.
+
+\textbf{Events.} Most events use a dice roll (\texttt{RollingDice}) to decide what happens. Fights (boar, snake, jaguar) keep rolling until the castaway escapes, adding damage at each failed roll. In the Coral Cave the player has to say if a random number between 1 and 500 belongs to the Tribonacci sequence, which is computed by keeping the last three terms and summing them.
+
+\textbf{Camp actions.} The workshop crafts rope, herbal infusion, fishing net and cistern if there are enough resources. Gathering gives random resources for every castaway that is not too weak, and resting heals 3 health. In the evening each castaway eats and drinks, and loses health if food or water are missing. The fishing net and the cistern give extra food and water every evening.
+
+\textbf{Cheats and input.} The cheat menu is unlocked by typing the SOS sequence in the main menu, and allows to change the resources and to reveal the whole map or only the lighthouse. All numeric inputs check the return value of \texttt{scanf} and empty the input buffer if the input is not valid, otherwise a letter would make the menu loop forever.
 
 \section{Struggles and difficulties}
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi dictum libero mi, vulputate mattis purus cursus eu. Integer sed tincidunt metus, malesuada laoreet magna. Mauris finibus sem in lectus consectetur, vulputate pellentesque est scelerisque. Ut nec vulputate risus, id viverra metus. Phasellus egestas ipsum ex, vel euismod leo ullamcorper a. Pellentesque sollicitudin massa eget lectus interdum, vel fermentum tellus varius. Phasellus mi nulla, interdum in purus ac, egestas aliquam metus. Maecenas tempor imperdiet sodales. Mauris suscipit purus velit, non dignissim lectus ultricies non. Fusce tristique nibh velit, ut elementum orci interdum rhoncus. Sed felis risus, pharetra nec convallis id, pharetra imperdiet augue. Aenean eu ullamcorper nisi, id ullamcorper diam. Cras sodales tempus venenatis. Cras venenatis, ex in suscipit rhoncus, tellus metus dictum nisi, in dictum neque nunc vel diam. 
+The hardest part was putting the two parts together, because we had worked on the same files (\texttt{game.c}, \texttt{main.c}) at the same time and the functions did not have the same parameters, so the project did not compile after the first merge.
+
+We also found some bugs while testing. Removing a castaway with \texttt{free} while it was still in the list and still used by the event made the program crash. Calling \texttt{srand} inside the dice function gave the same number for two rolls in the same second. Typing a letter where a number was expected made the menus loop forever. In the Tribonacci function the three variables were updated in the wrong order, so all of them ended up with the same value. Finally, failing the Coral Cave marked the tile as visited, so the lens could never be obtained and the game could not be won.
 
 \section{Resources}
 \textbf{Code Source}: \url{https://github.com/FullStacKiki/project} \\
@@ -72,6 +88,6 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi dictum libero mi,
 \textbf{References}: 
 \begin{itemize}
 \item \url{https://en.wikipedia.org/wiki/Linked_list}
-\item \url{}
+\item \url{https://en.wikipedia.org/wiki/Generalizations_of_Fibonacci_numbers\#Tribonacci_numbers}
 \end{itemize}
 \end{document}

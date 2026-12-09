@@ -135,7 +135,7 @@ void evening(Gameplay *Settings, Team *head) {
     if (curr->Castaway_health > 0) {
       if (Settings->Food == 0 && Settings->Water == 0) {
         curr->Castaway_health = curr->Castaway_health - 4;
-        if (curr->Castaway_health == 0) {
+        if (curr->Castaway_health <= 0) { // Modified: <= 0, health can go negative
           curr->Castaway_health = 0;
           printf("  Castaway %d did not survived the night \n",
                  curr->Castaway_Id);
@@ -165,7 +165,7 @@ void evening(Gameplay *Settings, Team *head) {
       } else if (Settings->Food == 0) {
         curr->Castaway_health = curr->Castaway_health - 2;
         Settings->Water = Settings->Water - 1;
-        if (curr->Castaway_health == 0) {
+        if (curr->Castaway_health <= 0) { // Modified: <= 0, health can go negative
           printf("  Castaway %d did not survived the night\n",
                  curr->Castaway_Id);
         } else {
@@ -179,6 +179,11 @@ void evening(Gameplay *Settings, Team *head) {
         Settings->Food = Settings->Food - 1;
         Settings->Water = Settings->Water - 1;
         printf("  Castaway %d eats and drinks \n", curr->Castaway_Id);
+      }
+      // Modified: mark the castaway as dead
+      if (curr->Castaway_health <= 0) {
+        curr->Castaway_health = 0;
+        curr->Alive = false;
       }
     }
   }
@@ -346,10 +351,24 @@ void game(Gameplay *Settings, Team *head) {
   char mapa[MAP_SIZE][MAP_SIZE];
   int visto[MAP_SIZE][MAP_SIZE];
   generar_mapa(mapa, visto);
+  // Modified: apply the reveal cheats
+  if (Settings->Reveal_map) {
+    revelar_todo(visto);
+  }
+  if (Settings->Reveal_final) {
+    revelar_faro(mapa, visto);
+  }
   while (game) {
     clear_screen();
     printf("Day %d of 30 | ", Settings->days);
-    printf("Castways Alive: %d | ", Settings->Default_castaway_number);
+    // Modified: count the castaways that are still alive
+    i32 alive = 0;
+    for (Team *curr = head; curr != NULL; curr = curr->next) {
+      if (curr->Alive) {
+        alive++;
+      }
+    }
+    printf("Castways Alive: %d | ", alive);
     printf("Food %d | ", Settings->Food);
     printf("Water %d | ", Settings->Water);
     printf("Wood %d | ", Settings->Wood);
@@ -506,15 +525,15 @@ void expedition(Gameplay *Settings, Team *head, char mapa[MAP_SIZE][MAP_SIZE],
                 int visto[MAP_SIZE][MAP_SIZE]) {
   clear_screen();
   i32 id;
+  for(Team *curr = head; curr != NULL; curr = curr->next){
+    if(curr->Castaway_health > 0){
+      printf("Castaway %d: health (%d)\n", curr->Castaway_Id, curr->Castaway_health);
+    }
+  }
   printf("Which castaway goes on the expedition? ");
   if (scanf("%d", &id) != 1) { // Modified: invalid input check
     clear_input();
     id = 0;
-  }
-  for(Team *curr = head; curr != NULL; curr = curr->next){
-    if(curr->Castaway_health > 0){
-      printf("Castaway %d: health (%d)", curr->Castaway_Id, curr->Castaway_health);
-    }
   }
   Team *castaway = head;
   while (castaway != NULL && !(castaway->Castaway_Id == id && castaway->Alive)) {
@@ -530,13 +549,19 @@ void expedition(Gameplay *Settings, Team *head, char mapa[MAP_SIZE][MAP_SIZE],
   i32 col = MAP_SIZE / 2;
   i32 pasos = MAX_STEPS;
   b8 on_expedition = true;
+  b8 redraw = true; // false: keep the last message on screen, no pause
 
   while (pasos > 0 && on_expedition) {
-    mostrar_mapa(mapa, visto, fila, col, Settings->days, pasos,
-                 castaway->Castaway_Id, castaway->Castaway_health);
+    if (redraw) {
+      mostrar_mapa(mapa, visto, fila, col, Settings->days, pasos,
+                   castaway->Castaway_Id, castaway->Castaway_health);
+    }
+    redraw = true;
     char dir;
     printf("Move: [w] up [s] down [a] left [d] right [q] back to camp: ");
-    scanf(" %c", &dir);
+    if (scanf(" %c", &dir) != 1) {
+      break;
+    }
 
     i32 nf = fila;
     i32 nc = col;
@@ -551,11 +576,12 @@ void expedition(Gameplay *Settings, Team *head, char mapa[MAP_SIZE][MAP_SIZE],
     } else if (dir == 'q') {
       break;
     } else {
+      redraw = false;
       continue;
     }
     if (nf < 0 || nf >= MAP_SIZE || nc < 0 || nc >= MAP_SIZE) {
       printf("You can't go outside the island.\n");
-      press_key();
+      redraw = false;
       continue;
     }
 
@@ -604,7 +630,16 @@ void expedition(Gameplay *Settings, Team *head, char mapa[MAP_SIZE][MAP_SIZE],
       break;
     }
     visto[fila][col] = VISITED;
-    press_key();
+    // Cave, Den and Shipwreck stay open until the item is found
+    if ((mapa[fila][col] == CAVE && !Settings->Lighthouse_lens) ||
+        (mapa[fila][col] == DEN && !Settings->Lighthouse_key) ||
+        (mapa[fila][col] == SHIPWRECK && !Settings->Lighthouse_oil)) {
+      visto[fila][col] = REVEALED;
+    }
+    if (on_expedition) {
+      printf("Health %d | %d steps left\n", castaway->Castaway_health, pasos);
+    }
+    redraw = false;
   }
 
   if (on_expedition) {

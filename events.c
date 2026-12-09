@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <time.h>
+#include <ctype.h>
 #include <unistd.h>
 void clear_input(); // Modified: defined in game.c
 /**
@@ -102,6 +103,9 @@ void forest(Gameplay *Settings, Team *head, Team *Expedition_Castaway, b8 *exped
              "away!\n");
     } else if (Coin_flip == 2) {
       Settings->Food = Settings->Food - 2;
+      if (Settings->Food < 0) { // Modified: food can't go negative
+        Settings->Food = 0;
+      }
       printf("Castaway enters the forest and finds some monkey and they stole "
              "your food!\n");
     }
@@ -239,9 +243,10 @@ b8 tribonacci_sequence(i32 FibonacciInt) {
   b8 fibonacci = 0;
   while (t_i < 500) {
     t_i = t_2 + t_1 + t_0;
-    t_2 = t_i;
-    t_1 = t_2;
+    // Modified: shift in this order, otherwise all three end up equal to t_i
     t_0 = t_1;
+    t_1 = t_2;
+    t_2 = t_i;
     if (FibonacciInt == t_i) {
       fibonacci = 1;
       return fibonacci;
@@ -255,12 +260,21 @@ b8 tribonacci_sequence(i32 FibonacciInt) {
 void Coral_Cave(Gameplay *Settings, Team *head, Team *Expedition_Castaway, b8 *expedition) {
   i32 FibonacciInt = rand() % 500 + 1;
   b8 fibonacciBelong = tribonacci_sequence(FibonacciInt);
-  i32 option = 0; // Modified: i32 instead of b8 for scanf("%d")
-  printf("Does the %d belong to the Fibonacci Sequence (Yes = 1, No = 0): ",
-         FibonacciInt);
-  if (scanf("%d", &option) != 1) { // Modified: invalid input counts as wrong
-    clear_input();
-    option = -1;
+  // Modified: answer with Yes/No (also y/n or 1/0), asks again if invalid
+  i32 option = -1;
+  char answer[16];
+  while (option == -1) {
+    printf("Does the %d belong to the Tribonacci sequence? [Yes/No]: ",
+           FibonacciInt);
+    if (scanf("%15s", answer) != 1) {
+      break;
+    }
+    char c = tolower(answer[0]);
+    if (c == 'y' || c == '1') {
+      option = 1;
+    } else if (c == 'n' || c == '0') {
+      option = 0;
+    }
   }
   if (option == fibonacciBelong) {
     Settings->Lighthouse_lens = true;

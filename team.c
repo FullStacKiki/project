@@ -44,6 +44,7 @@ void RemoveCastaway(Gameplay *Settings, Team *head, i32 Expedition_Castaway) {
         curr->Castaway_health <= 0) {
       // Modified: no free, the node is still in the list and used later
       curr->Alive = 0;
+      curr->Castaway_health = 0; // Modified: no negative health
     }
   }
 }
