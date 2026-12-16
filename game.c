@@ -1,6 +1,3 @@
-/**
- *Settings guards and importing main libraries and files.h
- */ 
 #ifndef GAME_H
 #define GAME_H
 #include "game.h"
@@ -19,7 +16,8 @@ void cheat_menu(Gameplay *Settings, Team *head) {
     i32 option = 0;
     clear_screen();
     printf("========== CHEATS MENU ===========");
-    printf("In this settings page you're allowed to change some game settings.\n Once you start the game they'll be applied. \n\n");
+    printf("In this settings page you're allowed to change some game "
+           "settings.\n Once you start the game they'll be applied. \n\n");
     printf(">>CASTAWAY SETTINGS\n");
     printf("[1] Castaway health: %d\n", Settings->Default_castaway_health);
     printf("[2] Castaway number: %d\n\n", Settings->Default_castaway_number);
@@ -271,6 +269,9 @@ void gathering(Gameplay *Settings, Team *head) {
   u8 option = 0;
   printf("============ GATHERING ============\n");
   printf("The team searches around the camp... \n\n");
+  if (Settings->Spring) {
+    Settings->Water += 2;
+  }
   for (Team *curr = head; curr != NULL; curr = curr->next) {
     if (curr->Castaway_health > 0) {
       i32 diceRolled = (rand() % 6) + 1;

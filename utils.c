@@ -23,6 +23,7 @@ Gameplay *InitializeGameplay(void) {
   /**
    * Boolean values, hence default value = 0 (false)
    */
+  Settings->Spring = false;
   Settings->Cistern = false;
   Settings->Fishing_rod = false;
   Settings->Lighthouse_key = false;

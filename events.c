@@ -299,3 +299,11 @@ void Jaguar_Den(Gameplay *Setting, Team head, i32 Expedition_Castaway) {
            Expedition_Castaway->Castaway_health);
   }
 }
+
+void spring(Gameplay *Settings, i32 mapa[f][c]) {
+  printf("You found the spring!\n");
+  Settings->Spring = true;
+  if (mapa[f][c] == HIDDEN) {
+    Settings->Water += 4;
+  }
+}

@@ -4,33 +4,25 @@
 \usepackage{amsmath, amssymb, amsthm}
 \usepackage{parskip}
 \usepackage{dirtree}
+\usepackage{graphicx}
 \theoremstyle{definition}
-\newtheorem{exercise}{Exercise}
-\theoremstyle{remark}
-\newtheorem*{remark}{Remark}
 
-% Rough work, set apart from the final answer.
-\newenvironment{scratch}
-  {\begin{quote}\small\textit{Scratch work.}\par}
-  {\end{quote}}
-
-% A solution is a proof headed "Solution".
 \newenvironment{solution}
   {\begin{proof}[Solution]}
   {\end{proof}}
 
-\title{\textbf{[CT0665] INTRODUCTION TO COMPUTER PROGRAMMING - A.Y 2026/2027}}
+\title{\vspace{-3cm}\textbf{[CT0665] INTRODUCTION TO COMPUTER PROGRAMMING - A.Y. 2026/2027}}
 \author{Alessandro Ravanelli [MAT. 914320], Tomas Vales [MAT. 918674]}
-\date{November 2026}
 
 \begin{document}
 \maketitle
 
 \section{Code Structure}
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi dictum libero mi, vulputate mattis purus cursus eu. Integer sed tincidunt metus, malesuada laoreet magna. Mauris finibus sem in lectus consectetur, vulputate pellentesque est scelerisque.
-\\
-\\
-\begin{minipage}[t]{0.45\textwidth}
+Since the project itself is complex due to its extensive number of functions required, we decided to split the code into multiple files in order to have a well organized codebase structure, rather than a messy unique file. 
+
+\begin{minipage}[t]{0.40\textwidth}
+\begin{small}
+  
 \dirtree{%
 .1 project\_folder/.
 .3 .git.
@@ -49,21 +41,33 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi dictum libero mi,
 .2 Doxygen.
 .2 Project\_Report.tex.
 }
+\end{small}
+\vspace{1em}
+\begin{minipage}[t]{0.57\textwidth}
+\textbf{ㅤㅤ}
 \end{minipage}
-\begin{minipage}[t]{0.55\textwidth}
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi dictum libero mi, vulputate mattis purus cursus eu. Integer sed tincidunt metus, malesuada laoreet magna. Mauris finibus sem in lectus consectetur, vulputate pellentesque est scelerisque. Ut nec vulputate risus, id viverra metus. Phasellus egestas ipsum ex, vel euismod leo ullamcorper a. Pellentesque sollicitudin massa eget lectus interdum, vel fermentum tellus varius. Phasellus mi nulla, interdum in purus ac, egestas aliquam metus. Maecenas tempor imperdiet sodales. Mauris suscipit purus velit, non dignissim lectus ultricies non. Fusce tristique nibh velit, ut elementum orci interdum rhoncus. Sed felis risus, pharetra nec convallis id, pharetra imperdiet augue. 
-\vspace{1.5cm}
+\begin{minipage}[t]{0.40\textwidth}
+\texttt{(Fig 1.0)}
 \end{minipage}
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi dictum libero mi, vulputate mattis purus cursus eu. Integer sed tincidunt metus, malesuada laoreet magna. Mauris finibus sem in lectus consectetur, vulputate pellentesque est scelerisque. Ut nec vulputate risus, id viverra metus. Phasellus egestas ipsum ex, vel euismod leo ullamcorper a. Pellentesque sollicitudin massa eget lectus interdum, vel fermentum tellus varius. Phasellus mi nulla, interdum in purus ac, egestas aliquam metus. Maecenas tempor imperdiet sodales. Mauris suscipit purus velit, non dignissim lectus ultricies non. Fusce tristique nibh velit, ut elementum orci interdum rhoncus. Sed felis risus, pharetra nec convallis id, pharetra imperdiet augue. Aenean eu ullamcorper nisi, id ullamcorper diam. Cras sodales tempus venenatis. Cras venenatis, ex in suscipit rhoncus, tellus metus dictum nisi, in dictum neque nunc vel diam. 
+\vspace{1em}
+\end{minipage}
+\begin{minipage}[t]{0.60\textwidth}
+As you can see from \texttt{Fig 1.0}, the main file is \texttt{main.c} in which we initialize specific conditions (e.g. game settings and linked list for castaways) and load the main menu that appears once the program starts. Based on the user's input the program can either exit or proceed with the game, leading directly into the expedition menu:\\
+
+\begin{center}
+\includegraphics[width=0.9\linewidth]{screenshot.png}
+\end{center}
+Every function related to this menu is implemented in \texttt{game.c} (e.g workshop, storehouse, etc) and invoked in the main thanks to \texttt{game.h}, however for the expedition, in order to lighten the file, we import the map from \texttt{map.h} and based on the terrain we invoke the respective function from \texttt{events.h}.
+\end{minipage}
+From \texttt{Fig 1.0} you may also notice a file called \texttt{types.h} which itself doesn't contain any functions, but it's used to typedef data types name using the  \texttt{stdint.h} library without having to re define them in each file
+(e.g. \texttt{typedef int8\_t i8;} signed integer renamed as i8).
 
 \section{Code Implementations}
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi dictum libero mi, vulputate mattis purus cursus eu. Integer sed tincidunt metus, malesuada laoreet magna. Mauris finibus sem in lectus consectetur, vulputate pellentesque est scelerisque. Ut nec vulputate risus, id viverra metus. Phasellus egestas ipsum ex, vel euismod leo ullamcorper a. Pellentesque sollicitudin massa eget lectus interdum, vel fermentum tellus varius. Phasellus mi nulla, interdum in purus ac, egestas aliquam metus. Maecenas tempor imperdiet sodales. Mauris suscipit purus velit, non dignissim lectus ultricies non. Fusce tristique nibh velit, ut elementum orci interdum rhoncus. Sed felis risus, pharetra nec convallis id, pharetra imperdiet augue. Aenean eu ullamcorper nisi, id ullamcorper diam. Cras sodales tempus venenatis. Cras venenatis, ex in suscipit rhoncus, tellus metus dictum nisi, in dictum neque nunc vel diam. 
-
-\section{Division of the Project}
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi dictum libero mi, vulputate mattis purus cursus eu. Integer sed tincidunt metus, malesuada laoreet magna. Mauris finibus sem in lectus consectetur, vulputate pellentesque est scelerisque. Ut nec vulputate risus, id viverra metus. Phasellus egestas ipsum ex, vel euismod leo ullamcorper a. Pellentesque sollicitudin massa eget lectus interdum, vel fermentum tellus varius. Phasellus mi nulla, interdum in purus ac, egestas aliquam metus. Maecenas tempor imperdiet sodales. Mauris suscipit purus velit, non dignissim lectus ultricies non. Fusce tristique nibh velit, ut elementum orci interdum rhoncus. Sed felis risus, pharetra nec convallis id, pharetra imperdiet augue. Aenean eu ullamcorper nisi, id ullamcorper diam. Cras sodales tempus venenatis. Cras venenatis, ex in suscipit rhoncus, tellus metus dictum nisi, in dictum neque nunc vel diam. 
+The first thing we did once we created the folder was to initialize Doxygen for the documentation using \texttt{brew install doxygen} and \texttt{doxygen -g}. Once Doxygen was initialized, we began by developing the main menu together as well as the cheat code and cheat menu. To improve the efficiency of the development of the project we opted
+ to divide the roles, in fact one worked over the map generation (\texttt{map.h} and \texttt{map.c}) while the other one worked on the events based on the terrain during the expedition (\texttt{events.h} and \texttt{events.c}). After those implementation we worked on the game functions, in particular
+the one who developed the map generation implemented the expedition function and connect it with the \texttt{events.c} and worked also on the Workshop. Whereas the other one implemented the remaining functions in the game such as the rest, gather nearby resources and store and team.
 
 \section{Struggles and difficulties}
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi dictum libero mi, vulputate mattis purus cursus eu. Integer sed tincidunt metus, malesuada laoreet magna. Mauris finibus sem in lectus consectetur, vulputate pellentesque est scelerisque. Ut nec vulputate risus, id viverra metus. Phasellus egestas ipsum ex, vel euismod leo ullamcorper a. Pellentesque sollicitudin massa eget lectus interdum, vel fermentum tellus varius. Phasellus mi nulla, interdum in purus ac, egestas aliquam metus. Maecenas tempor imperdiet sodales. Mauris suscipit purus velit, non dignissim lectus ultricies non. Fusce tristique nibh velit, ut elementum orci interdum rhoncus. Sed felis risus, pharetra nec convallis id, pharetra imperdiet augue. Aenean eu ullamcorper nisi, id ullamcorper diam. Cras sodales tempus venenatis. Cras venenatis, ex in suscipit rhoncus, tellus metus dictum nisi, in dictum neque nunc vel diam. 
 
 \section{Resources}
 \textbf{Code Source}: \url{https://github.com/FullStacKiki/project} \\
@@ -74,4 +78,5 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi dictum libero mi,
 \item \url{https://en.wikipedia.org/wiki/Linked_list}
 \item \url{}
 \end{itemize}
+
 \end{document}

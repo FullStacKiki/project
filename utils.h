@@ -22,6 +22,7 @@ typedef struct Gameplay {
   i32 Rope;
   b8 Cistern;
   b8 Fishing_rod;
+  b8 Spring;
   b8 Lighthouse_key;
   b8 Lighthouse_oil;
   b8 Lighthouse_lens;
