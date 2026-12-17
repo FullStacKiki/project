@@ -6,8 +6,8 @@
 #include "types.h"
 #include "utils.h"
 #include <stdio.h>
-#include <unistd.h>
 #include <time.h>
+#include <unistd.h>
 /**
  * Defining the constant of the cheat menu
  */
@@ -60,11 +60,12 @@ i32 menu(Gameplay *Settings, Team *head) {
     if (option[0] == sos[t]) {
       counts++;
       t++;
-    } 
+    }
     /**
-     * If there is a mismatch then the counter resets to zero as well as the index
-     */ 
-    else{
+     * If there is a mismatch then the counter resets to zero as well as the
+     * index
+     */
+    else {
       counts = 0;
       t = 0;
     }
@@ -100,7 +101,7 @@ i32 menu(Gameplay *Settings, Team *head) {
 int main() {
   /**
    * Initializing Settings value and head in the linked list
-  */ 
+   */
   Gameplay *Settings = InitializeGameplay();
   Team *head = NULL;
   menu(Settings, head);
