@@ -19,7 +19,7 @@ void credit() { printf("Hello\n"); }
 /**
  *Implementation of the menu
  */
-i32 menu(Gameplay *Settings, Team *head) {
+i32 menu() {
   /**
    * Defining a bool type variable called cheats, if cheats is true then
    * I can access the cheat menu;
@@ -80,38 +80,73 @@ i32 menu(Gameplay *Settings, Team *head) {
     if (counts == 9) {
       cheats = true;
     }
-    if (option[0] == '1') {
-      clear_screen();
-      game(Settings, head);
-    } else if (option[0] == '2') {
-      clear_screen();
-      credit();
+    if (gamecount == 0) {
+      if (option[0] == '1') {
+        clear_screen();
+        Gameplay *Settings = InitializeGameplay();
+        Team *head = NULL;
+        game(Settings, head, &gamecount);
+      } else if (option[0] == '2') {
+        clear_screen();
+        credit();
+      }
+      if (cheats) {
+        if (option[0] == '3') {
+          Gameplay *Settings = InitializeGameplay();
+          Team *head = NULL;
+          clear_screen();
+          cheat_menu(Settings, head);
+        } else if (option[0] == '4') {
+          clear_screen();
+          return 0;
+        }
+      } else {
+        if (option[0] == '3') {
+          clear_screen();
+          cheat_menu();
+          return 0;
+        }
+      }
+    } else if (gamecount == 1) {
+      if (option[0] == '1') {
+        clear_screen();
+        game(Settings, head, gamecount);
+      } else if (option[0] == '2') {
+        clear_screen();
+        Gameplay *Settings = InitializeGameplay();
+        Team *head = NULL;
+        game(Settings, head, &gamecount);
+      } else if (option[0] == '3') {
+        clear_screen();
+        credit();
+      }
+      if (cheats) {
+        if (option[0] == '4') {
+          Gameplay *Settings = InitializeGameplay();
+          Team *head = NULL;
+          clear_screen();
+          cheat_menu(Settings, head);
+        } else if (option[0] == '5') {
+          clear_screen();
+          return 0;
+        }
+      } else {
+        if (option[0] == '4') {
+          clear_screen();
+          cheat_menu();
+          return 0;
+        }
+      }
     }
     /**
      * Checking whether the cheats ar enabled
      */
-    if (cheats) {
-      if (option[0] == '3') {
-        clear_screen();
-        cheat_menu(Settings, head);
-      } else if (option[0] == '4') {
-        clear_screen();
-        return 0;
-      }
-    } else {
-      if (option[0] == '3') {
-        clear_screen();
-        return 0;
-      }
-    }
   }
 }
 int main() {
   /**
    * Initializing Settings value and head in the linked list
    */
-  Gameplay *Settings = InitializeGameplay();
-  Team *head = NULL;
-  menu(Settings, head);
+  menu();
   return 0;
 }

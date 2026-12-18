@@ -308,7 +308,9 @@ void spring(Gameplay *Settings, i32 mapa[f][c]) {
     Settings->Water += 4;
   }
 }
-
+/*
+ * Turning the passcode into an array of digits
+ */
 void turn_array(i32 *PassCode[], i32 *passcode) {
   i32 number = 0;
   i32 temp = passcode;
@@ -318,7 +320,9 @@ void turn_array(i32 *PassCode[], i32 *passcode) {
     number++;
   }
 }
-
+/*
+ * Checking array and printing answer
+ */
 i32 check_array(i32 PassCode[]) {
   i32 correct_digit = 0;
   i32 wrong_position = 0;
@@ -355,8 +359,8 @@ void lighthouse(Gameplay *Settings, Team *head, Team *Expedition_Castaway,
       printf("\n You have been rescued. Congratulation, you won!\n");
       printf("\n");
       printf("Day Reached: %d \n", Settings->days);
-      printf("Survivors: ") for (Team *curr = head; curr != NULL;
-                                 curr = curr->next) {
+      printf("Survivors: ");
+      for (Team *curr = head; curr != NULL; curr = curr->next) {
         if (curr->Alive) {
           printf("\n -Castaway %d", curr->Castaway_Id);
         }

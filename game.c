@@ -319,7 +319,7 @@ void gathering(Gameplay *Settings, Team *head) {
   evening(Settings, head);
 }
 
-void game(Gameplay *Settings, Team *head) {
+void game(Gameplay *Settings, Team *head, i32 *gamecount) {
   b8 game = true;
   i32 choice = 0;
   i32 steps = 0;
@@ -362,7 +362,24 @@ void game(Gameplay *Settings, Team *head) {
       clear_screen();
       storehouse(Settings, head);
     } else if (choice == 6) {
-      game = false;
+      u8 quit = 0;
+      u8 save = 0;
+      do {
+        printf("Are you sure you want to quit the game [Y/N]: ");
+        scanf("%c", &quit);
+      } while (quit != 'Y' || quit != 'y' || quit != 'N' || quit != 'n');
+      if (quit == 'Y' || quit == 'y') {
+        do {
+          printf("Do you want to save the game [Y/N]: ");
+          scanf("%c", &save);
+        } while (save != 'y' || save != 'Y' || save != 'n' || save != 'N');
+      }
+      if (save == 'N' || save == 'n') {
+        free(Team);
+        free(Settings);
+      } else {
+        gamecount++;
+      }
     }
   }
 }
