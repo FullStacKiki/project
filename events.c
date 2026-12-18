@@ -14,7 +14,8 @@
 #define LEECHES 2
 #define JAGUAR_FATAL 4
 #define JAGUAR_DAMAGE 4
-
+#define LIGHTHOUSE_ATTEMPS 8
+const i32 PADLOCK_CODE[] = {3, 3, 7, 1};
 /**
  * Creating a Rolling Dice function so we don't
  * need to rand()%6 + 1 every time.
@@ -306,4 +307,65 @@ void spring(Gameplay *Settings, i32 mapa[f][c]) {
   if (mapa[f][c] == HIDDEN) {
     Settings->Water += 4;
   }
+}
+
+void turn_array(i32 *PassCode[], i32 *passcode) {
+  i32 number = 0;
+  i32 temp = passcode;
+  while (temp != 0) {
+    PassCode[number] = temp % 10;
+    n /= 10;
+    number++;
+  }
+}
+
+i32 check_array(i32 PassCode[]) {
+  i32 correct_digit = 0;
+  i32 wrong_position = 0;
+  for (int i = 0; i < 4; i++) {
+    for (int j = 0; j < 4; j++) {
+      if (PassCode[j] == PADLOCK_CODE[i] && j == i) {
+        correct_digit++;
+      } else if (PassCode[j] == PADLOCK_CODE[i] && j != i) {
+        wrong_position++;
+      }
+    }
+  }
+  printf("Correct digits in the right position: %d\n", correct_digit);
+  printf("Correct digits in the wrong position: %d\n", wrong_position);
+  return correct_digit;
+}
+
+void lighthouse(Gameplay *Settings, Team *head, Team *Expedition_Castaway,
+                b8 *expedition) {
+  clear_screen();
+  printf("The lighthouse door opens ...\n");
+  printf("An old combination is keeping the padlock locked!\n");
+  i32 passcode = 0;
+  for (int i = 0; i < LIGHTHOUSE_ATTEMPS; i++) {
+    printf("Attempt %d of %d\n", i + 1, LIGHTHOUSE_ATTEMPS);
+    printf("Enter a combination of 4 digits between 1 and 9: ");
+    scanf("%d", &passcode);
+    i32 PassCode[4];
+    turn_array(&PassCode, &passcode);
+    correct_digit = check_array(PassCode);
+    if (correct_digit == 4) {
+      printf("The padlock opens, and the fire is lit!\n");
+      printf("A passing ship spots the signal!\n");
+      printf("\n You have been rescued. Congratulation, you won!\n");
+      printf("\n");
+      printf("Day Reached: %d \n", Settings->days);
+      printf("Survivors: ") for (Team *curr = head; curr != NULL;
+                                 curr = curr->next) {
+        if (curr->Alive) {
+          printf("\n -Castaway %d", curr->Castaway_Id);
+        }
+      }
+      return 0;
+    }
+  }
+  Settings->Wood -= 10;
+  printf("Attemps exhausted. 10 woods burn in vain!\n");
+  printf("The Castaway returns to the camp!\n");
+  expedition = false;
 }
