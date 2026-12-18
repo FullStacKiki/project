@@ -20,7 +20,6 @@ void credit() { printf("Hello\n"); }
  *Implementation of the menu
  */
 i32 menu(Gameplay *Settings, Team *head) {
-  char *user = getenv("USER");
   /**
    * Defining a bool type variable called cheats, if cheats is true then
    * I can access the cheat menu;
@@ -31,8 +30,8 @@ i32 menu(Gameplay *Settings, Team *head) {
   b8 cheats = false;
   i32 counts = 0;
   i32 t = 0;
+  i32 gamecount = 0;
   srand(time(NULL));
-  i32 id = rand() % 9000 + 1;
   /**
    * Creating the an array that contains all the chars [max 32 char]
    */
@@ -42,12 +41,21 @@ i32 menu(Gameplay *Settings, Team *head) {
     /**
      * Main Menu with scanf of the option
      */
-    printf("Main Menu | Player id: %s%d \n", user, id);
-    printf("[1] New Game\n");
-    printf("[2] Credits\n");
-    if (cheats) {
+    printf("Main Menu\n");
+    if (gamecount == 1) {
+      printf("[1] Continue Game\n");
+      printf("[2] New Game\n");
+      printf("[3] Credits");
+    } else {
+      printf("[1] New Game\n");
+      printf("[2] Credits\n");
+    }
+    if (cheats && gamecount == 0) {
       printf("[3] Cheat Menu\n");
       printf("[4] Quit\n");
+    } else if (cheats && gamecount == 1) {
+      printf("[4] Cheat Menu\n");
+      printf("[5] Quit\n");
     } else {
       printf("[3] Quit\n");
     }
