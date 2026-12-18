@@ -377,8 +377,10 @@ void game(Gameplay *Settings, Team *head, i32 *gamecount) {
       if (save == 'N' || save == 'n') {
         free(Team);
         free(Settings);
+        game = false;
       } else {
         gamecount++;
+        game = false;
       }
     }
   }
