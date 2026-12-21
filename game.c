@@ -18,24 +18,24 @@ void cheat_menu(Gameplay *Settings, Team *head) {
     printf("========== CHEATS MENU ===========");
     printf("In this settings page you're allowed to change some game "
            "settings.\n Once you start the game they'll be applied. \n\n");
-    printf(">>CASTAWAY SETTINGS\n");
-    printf("[1] Castaway health: %d\n", Settings->Default_castaway_health);
-    printf("[2] Castaway number: %d\n\n", Settings->Default_castaway_number);
-    printf(">>RESOURCES\n");
-    printf("[3] Food : %d\n", Settings->Food);
-    printf("[4] Water : %d\n", Settings->Water);
-    printf("[5] Wood : %d\n", Settings->Wood);
-    printf("[6] Rope : %d\n\n", Settings->Rope);
-    printf(">>GAME SETTINGS\n");
+    printf("CASTAWAY SETTINGS\n");
+    printf(" [1] Castaway health: %d\n", Settings->Default_castaway_health);
+    printf(" [2] Castaway number: %d\n\n", Settings->Default_castaway_number);
+    printf("RESOURCES\n");
+    printf(" [3] Food : %d\n", Settings->Food);
+    printf(" [4] Water : %d\n", Settings->Water);
+    printf(" [5] Wood : %d\n", Settings->Wood);
+    printf(" [6] Rope : %d\n\n", Settings->Rope);
+    printf("GAME SETTINGS\n");
     if (Settings->Reveal_map == 0) {
-      printf("[7] Reveal Map: false\n");
+      printf(" [7] Reveal Map: false\n");
     } else {
-      printf("[7] Reveal Map : true\n");
+      printf(" [7] Reveal Map : true\n");
     }
     if (Settings->Reveal_final == 0) {
-      printf("[8] Reveal Final: false\n");
+      printf(" [8] Reveal Final: false\n");
     } else {
-      printf("[8] Reveal Final: true\n");
+      printf(" [8] Reveal Final: true\n");
     }
     printf("[9] Back to main menu\n");
     printf("\n");
