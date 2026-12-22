@@ -37,6 +37,7 @@ Team *InitializeTeam(Gameplay *Settings) {
 }
 /**
  * Removing castaway from the linked list in case the
+ * In case Castaway doesnt have enough hp.
  */
 void RemoveCastaway(Gameplay *Settings, Team *head, i32 Expedition_Castaway) {
   for (Team *curr = head; curr != NULL; curr = curr->next) {
