@@ -4,35 +4,28 @@
 \usepackage{amsmath, amssymb, amsthm}
 \usepackage{parskip}
 \usepackage{dirtree}
+\usepackage{graphicx}
 \theoremstyle{definition}
-\newtheorem{exercise}{Exercise}
-\theoremstyle{remark}
-\newtheorem*{remark}{Remark}
 
-% Rough work, set apart from the final answer.
-\newenvironment{scratch}
-  {\begin{quote}\small\textit{Scratch work.}\par}
-  {\end{quote}}
-
-% A solution is a proof headed "Solution".
 \newenvironment{solution}
   {\begin{proof}[Solution]}
   {\end{proof}}
 
-\title{\textbf{[CT0665] INTRODUCTION TO COMPUTER PROGRAMMING - A.Y 2026/2027}}
+\title{\vspace{-3cm}\textbf{[CT0665] INTRODUCTION TO COMPUTER PROGRAMMING - A.Y. 2026/2027}}
 \author{Alessandro Ravanelli [MAT. 914320], Tomas Vales [MAT. 918674]}
-\date{November 2026}
 
 \begin{document}
 \maketitle
 
 \section{Code Structure}
-The game is written in C and split into modules, so that each file takes care of one part of the game. The headers only contain declarations, constants and structs, while the \texttt{.c} files contain the implementation. Everything is compiled together with \texttt{cc -Wall *.c -o game}.
-\\
-\\
+Since the project itself is complex due to its extensive number of functions required, we decided to split the code into multiple files in order to have a well organized codebase structure, rather than a messy unique file. 
+
 \begin{minipage}[t]{0.40\textwidth}
+\begin{small}
+  
 \dirtree{%
 .1 project\_folder/.
+.3 .git.
 .2 main.c.
 .2 game.c.
 .2 game.h.
@@ -45,41 +38,41 @@ The game is written in C and split into modules, so that each file takes care of
 .2 types.h.
 .2 map.c.
 .2 map.h.
-.2 Doxyfile.
+.2 Doxygen.
 .2 Project\_Report.tex.
 }
+\end{small}
+\vspace{1em}
+\begin{minipage}[t]{0.57\textwidth}
+\textbf{ㅤㅤ}
+\end{minipage}
+\begin{minipage}[t]{0.40\textwidth}
+\texttt{(Fig 1.0)}
+\end{minipage}
+\vspace{1em}
 \end{minipage}
 \begin{minipage}[t]{0.60\textwidth}
-\begin{itemize}
-\item \textbf{types.h}: short names for the integer types (\texttt{i32}, \texttt{u8}, \texttt{b8}, \dots).
-\item \textbf{utils}: the \texttt{Gameplay} struct with all the resources, items, days and cheat flags, and its initialization.
-\item \textbf{team}: the team of castaways as a linked list.
-\item \textbf{map}: generation and printing of the island and the functions that reveal tiles.
-\item \textbf{events}: what happens on each type of tile (beach, forest, swamp, shipwreck, Coral Cave, Jaguar's Den).
-\item \textbf{game}: the camp menu and its actions (expedition, gathering, rest, storehouse, workshop), the evening and the cheat menu.
-\item \textbf{main.c}: the main menu and the start of the program.
-\end{itemize}
-\end{minipage}
+As you can see from \texttt{Fig 1.0}, the main file is \texttt{main.c} in which we initialize specific conditions (e.g. game settings and linked list for castaways) and load the main menu that appears once the program starts. Based on the user's input the program can either exit or proceed with the game, leading directly into the expedition menu:\\
 
-The flow of the program is simple: \texttt{main} creates the \texttt{Gameplay} settings and shows the main menu. Starting a new game calls \texttt{game()}, which creates the team and the map and then loops on the camp menu. Every action of the day (expedition, gathering or rest) ends with the evening, where the castaways eat and drink and the day counter goes up.
+\begin{center}
+\includegraphics[width=0.9\linewidth]{screenshot.png}
+\end{center}
+Every function related to this menu is implemented in \texttt{game.c} (e.g workshop, storehouse, etc) and invoked in the main thanks to \texttt{game.h}, however for the expedition, in order to lighten the file, we import the map from \texttt{map.h} and based on the terrain we invoke the respective function from \texttt{events.h}.
+\end{minipage}
+From \texttt{Fig 1.0} you may also notice a file called \texttt{types.h} which itself doesn't contain any functions, but it's used to typedef data types name using the  \texttt{stdint.h} library without having to re define them in each file
+(e.g. \texttt{typedef int8\_t i8;} signed integer renamed as i8).
 
 \section{Code Implementations}
-\textbf{Gameplay and team.} All the shared state (food, water, wood, rope, tools, lighthouse items, day and cheat flags) is stored in one \texttt{Gameplay} struct that is passed by pointer to every function. The castaways are a linked list, because the team can change during the game: a survivor can join on the beach and castaways can die. A dead castaway is not freed but marked with \texttt{Alive = false}, since the expedition still uses the node right after the event.
-
-\textbf{Map.} The island is a $9\times9$ matrix of characters (\texttt{mapa}) plus a second matrix (\texttt{visto}) that stores if a tile is hidden, revealed or visited. The border is beach, the inner tiles are chosen with a dice roll, the camp is in the center, the Coral Cave and the Jaguar's Den are at least 3 steps away from the camp, the Shipwreck and the Lighthouse are on the border and there is always at least one Spring. Visited tiles are printed in uppercase. The Hill reveals the 8 tiles around it, and the Path uses a recursive function that reveals all the connected paths. The map is generated once per game, so what has been discovered stays between days.
-
-\textbf{Expedition.} The player picks a castaway and has 8 steps to move with \texttt{w/a/s/d}. When the castaway steps on a tile for the first time, a \texttt{switch} on the tile type calls the right event. The Coral Cave, the Jaguar's Den and the Shipwreck stay open until their item is obtained, so the player can try again on a later visit. The expedition ends when the steps are over, when the player goes back to the camp or when the castaway dies.
-
-\textbf{Events.} Most events use a dice roll (\texttt{RollingDice}) to decide what happens. Fights (boar, snake, jaguar) keep rolling until the castaway escapes, adding damage at each failed roll. In the Coral Cave the player has to say if a random number between 1 and 500 belongs to the Tribonacci sequence, which is computed by keeping the last three terms and summing them.
-
-\textbf{Camp actions.} The workshop crafts rope, herbal infusion, fishing net and cistern if there are enough resources. Gathering gives random resources for every castaway that is not too weak, and resting heals 3 health. In the evening each castaway eats and drinks, and loses health if food or water are missing. The fishing net and the cistern give extra food and water every evening.
-
-\textbf{Cheats and input.} The cheat menu is unlocked by typing the SOS sequence in the main menu, and allows to change the resources and to reveal the whole map or only the lighthouse. All numeric inputs check the return value of \texttt{scanf} and empty the input buffer if the input is not valid, otherwise a letter would make the menu loop forever.
+The first thing we did once we created the folder was to initialize Doxygen for the documentation using \texttt{brew install doxygen} and \texttt{doxygen -g}. Once Doxygen was initialized, we began by developing the main menu together as well as the cheat code and cheat menu. To improve the efficiency of the development of the project we opted
+ to divide the roles, in fact one worked over the map generation (\texttt{map.h} and \texttt{map.c}) while the other one worked on the events based on the terrain during the expedition (\texttt{events.h} and \texttt{events.c}). After those implementation we worked on the game functions, in particular
+the one who developed the map generation implemented the expedition function and connect it with the \texttt{events.c} and worked also on the Workshop. Whereas the other one implemented the remaining functions in the game such as the rest, gather nearby resources and store and team.
 
 \section{Struggles and difficulties}
-The hardest part was putting the two parts together, because we had worked on the same files (\texttt{game.c}, \texttt{main.c}) at the same time and the functions did not have the same parameters, so the project did not compile after the first merge.
+The Tribonacci code was used to enter the cave: it would generate a random number between 1 and 500, and you had to determine whether it was a Tribonacci number. If you indicated that it was a ``Yes'' (Tribonacci number), the system would flag your answer as incorrect. For example, 13 is a Tribonacci number, but if you answered ``Yes,'' the game would tell you that you were wrong and you will lose 3 health points. The variables were being updated in reverse order, which meant they ended up equal; this resulted in a sequence of 1, 3, 9, 27, 81, 243, whereas the correct sequence is 1, 2, 4, 7, 13, 24, 44, 81, 149, 274. To fix this, we reversed the update order so that each variable would receive the value of the next one before its original value was lost. This taught us that it would have been much easier to spot the error if we had printed out the sequence values before integrating them into the game.
 
-We also found some bugs while testing. Removing a castaway with \texttt{free} while it was still in the list and still used by the event made the program crash. Calling \texttt{srand} inside the dice function gave the same number for two rolls in the same second. Typing a letter where a number was expected made the menus loop forever. In the Tribonacci function the three variables were updated in the wrong order, so all of them ended up with the same value. Finally, failing the Coral Cave marked the tile as visited, so the lens could never be obtained and the game could not be won.
+Another issue we encountered was that, on compilation, about 20 errors appeared within the events. \texttt{Expedition\_Castaway} was a number (the castaway's ID), but we were attempting to access it using the \texttt{->} operator. This caused an error because \texttt{->} only works with a pointer to a struct, and the ID just identifies the castaway, but it does not indicate where their data is stored. Consequently, the compiler flagged it as not a pointer in every instance where we used it. We resolved this by updating the events to receive the castaway as a \texttt{Team*}, a pointer that leads to the node. Fixing this eliminated all those errors at once, as they all had the same cause. Through this, we learned to distinguish between when to use an ID alone and when to use a pointer to a struct.
+
+Another challenge we encountered early on was figuring out how to work simultaneously without interfering with each other's progress. Our solution was to use GitHub with separate branches: each of us worked on different sections of the project, using our own branches (\texttt{main} and \texttt{Alfa}) to upload our respective contributions. For instance, one person focused on the map, while the other handled the castaway mechanics and map events. Once we had a significant amount of work completed, we merged everything into a single branch, combining the map, the mechanics, and all the castaway-related content and then tested how it all functioned together. In the process, we learned how GitHub branches work and how to collaborate effectively.
 
 \section{Resources}
 \textbf{Code Source}: \url{https://github.com/FullStacKiki/project} \\
@@ -88,6 +81,7 @@ We also found some bugs while testing. Removing a castaway with \texttt{free} wh
 \textbf{References}: 
 \begin{itemize}
 \item \url{https://en.wikipedia.org/wiki/Linked_list}
-\item \url{https://en.wikipedia.org/wiki/Generalizations_of_Fibonacci_numbers\#Tribonacci_numbers}
+\item \url{}
 \end{itemize}
+
 \end{document}

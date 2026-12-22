@@ -1,4 +1,4 @@
-// Modified: include guard moved to game.h, game.c now includes game.h
+
 #include "game.h"
 #include "team.h"
 #include "types.h"
@@ -6,13 +6,13 @@
 #include <stdio.h>
 
 void clear_screen() { printf("\033[2J\033[H"); }
-// Modified: discards invalid input so scanf("%d") doesn't loop forever
+
 void clear_input() {
   int c;
   while ((c = getchar()) != '\n' && c != EOF) {
   }
 }
-// Modified: added Team *head so it matches the declaration in game.h
+
 void cheat_menu(Gameplay *Settings, Team *head) {
   b8 menu = true;
   while (menu) {
@@ -41,7 +41,7 @@ void cheat_menu(Gameplay *Settings, Team *head) {
     printf("[9] Back to main menu\n");
     printf("\n");
     printf("Select one of the options above: ");
-    if (scanf("%d", &option) != 1) { // Modified: invalid input check
+    if (scanf("%d", &option) != 1) { 
       clear_input();
       continue;
     }
@@ -49,7 +49,7 @@ void cheat_menu(Gameplay *Settings, Team *head) {
     case 1: {
       clear_screen();
       printf("Insert new health stat: ");
-      if (scanf("%d", &Settings->Default_castaway_health) != 1) { // Modified: invalid input check
+      if (scanf("%d", &Settings->Default_castaway_health) != 1) { 
         clear_input();
       }
       break;
@@ -57,7 +57,7 @@ void cheat_menu(Gameplay *Settings, Team *head) {
     case 2: {
       clear_screen();
       printf("Insert amount of castways: ");
-      if (scanf("%d", &Settings->Default_castaway_number) != 1) { // Modified: invalid input check
+      if (scanf("%d", &Settings->Default_castaway_number) != 1) {
         clear_input();
       }
       break;
@@ -65,7 +65,7 @@ void cheat_menu(Gameplay *Settings, Team *head) {
     case 3: {
       clear_screen();
       printf("Insert amount of food: ");
-      if (scanf("%d", &Settings->Food) != 1) { // Modified: invalid input check
+      if (scanf("%d", &Settings->Food) != 1) { 
         clear_input();
       }
       break;
@@ -73,7 +73,7 @@ void cheat_menu(Gameplay *Settings, Team *head) {
     case 4: {
       clear_screen();
       printf("Insert amount of water");
-      if (scanf("%d", &Settings->Water) != 1) { // Modified: invalid input check
+      if (scanf("%d", &Settings->Water) != 1) { 
         clear_input();
       }
       break;
@@ -81,7 +81,7 @@ void cheat_menu(Gameplay *Settings, Team *head) {
     case 5: {
       clear_screen();
       printf("Insert amount of wood: ");
-      if (scanf("%d", &Settings->Wood) != 1) { // Modified: invalid input check
+      if (scanf("%d", &Settings->Wood) != 1) { 
         clear_input();
       }
       break;
@@ -89,7 +89,7 @@ void cheat_menu(Gameplay *Settings, Team *head) {
     case 6: {
       clear_screen();
       printf("Insert amount of rope: ");
-      if (scanf("%d", &Settings->Rope) != 1) { // Modified: invalid input check
+      if (scanf("%d", &Settings->Rope) != 1) { 
         clear_input();
       }
       break;
@@ -101,7 +101,7 @@ void cheat_menu(Gameplay *Settings, Team *head) {
              "disable: ");
       if (scanf("%d", &temp) == 1) {
         Settings->Reveal_map = temp;
-      } else { // Modified: invalid input check
+      } else { 
         clear_input();
       }
       break;
@@ -113,7 +113,7 @@ void cheat_menu(Gameplay *Settings, Team *head) {
              "disable: ");
       if (scanf("%d", &temp) == 1) {
         Settings->Reveal_final = temp;
-      } else { // Modified: invalid input check
+      } else { 
         clear_input();
       }
       break;
@@ -135,7 +135,7 @@ void evening(Gameplay *Settings, Team *head) {
     if (curr->Castaway_health > 0) {
       if (Settings->Food == 0 && Settings->Water == 0) {
         curr->Castaway_health = curr->Castaway_health - 4;
-        if (curr->Castaway_health <= 0) { // Modified: <= 0, health can go negative
+        if (curr->Castaway_health <= 0) { 
           curr->Castaway_health = 0;
           printf("  Castaway %d did not survived the night \n",
                  curr->Castaway_Id);
@@ -165,7 +165,7 @@ void evening(Gameplay *Settings, Team *head) {
       } else if (Settings->Food == 0) {
         curr->Castaway_health = curr->Castaway_health - 2;
         Settings->Water = Settings->Water - 1;
-        if (curr->Castaway_health <= 0) { // Modified: <= 0, health can go negative
+        if (curr->Castaway_health <= 0) { 
           printf("  Castaway %d did not survived the night\n",
                  curr->Castaway_Id);
         } else {
@@ -180,7 +180,7 @@ void evening(Gameplay *Settings, Team *head) {
         Settings->Water = Settings->Water - 1;
         printf("  Castaway %d eats and drinks \n", curr->Castaway_Id);
       }
-      // Modified: mark the castaway as dead
+      
       if (curr->Castaway_health <= 0) {
         curr->Castaway_health = 0;
         curr->Alive = false;
@@ -347,11 +347,11 @@ void game(Gameplay *Settings, Team *head) {
   i32 steps = 0;
   i32 selected_castaway = 0;
   head = InitializeTeam(Settings);
-  // Modified: island map generated once per game
+ 
   char mapa[MAP_SIZE][MAP_SIZE];
   int visto[MAP_SIZE][MAP_SIZE];
   generar_mapa(mapa, visto);
-  // Modified: apply the reveal cheats
+  
   if (Settings->Reveal_map) {
     revelar_todo(visto);
   }
@@ -361,7 +361,7 @@ void game(Gameplay *Settings, Team *head) {
   while (game) {
     clear_screen();
     printf("Day %d of 30 | ", Settings->days);
-    // Modified: count the castaways that are still alive
+    
     i32 alive = 0;
     for (Team *curr = head; curr != NULL; curr = curr->next) {
       if (curr->Alive) {
@@ -374,7 +374,7 @@ void game(Gameplay *Settings, Team *head) {
     printf("Wood %d | ", Settings->Wood);
     printf("Rope %d \n", Settings->Rope);
     printf("Key items found: ");
-    // Modified: separate ifs so all found items are shown, with a tick
+
     if (Settings->Lighthouse_oil) {
       printf(" [✔] Lighthouse Oil ");
     }
@@ -392,13 +392,13 @@ void game(Gameplay *Settings, Team *head) {
     printf("[5] Workshop \n");
     printf("[6] Quit \n");
     printf("Select one of the menu options: ");
-    if (scanf("%d", &choice) != 1) { // Modified: invalid input check
+    if (scanf("%d", &choice) != 1) {  
       clear_input();
       continue;
     }
     if (choice == 1) {
       clear_screen();
-      expedition(Settings, head, mapa, visto); // Modified: connected the expedition
+      expedition(Settings, head, mapa, visto);
     } else if (choice == 2) {
       clear_screen();
       gathering(Settings, head);
@@ -408,7 +408,7 @@ void game(Gameplay *Settings, Team *head) {
     } else if (choice == 4) {
       clear_screen();
       storehouse(Settings, head);
-    } else if (choice == 5) { // Modified: connected the Workshop option
+    } else if (choice == 5) { 
       clear_screen();
       Workshop(Settings, head);
     } else if (choice == 6) {
@@ -417,11 +417,6 @@ void game(Gameplay *Settings, Team *head) {
   }
 }
 
-// Modified: added Workshop
-/**
- * Workshop: craft items using the team's resources.
- * Returns 1 if something was crafted, 0 otherwise.
- */
 i32 Workshop(Gameplay *Settings, Team *head) {
   i32 option;
   printf("========= WORKSHOP ==========\n");
@@ -430,7 +425,7 @@ i32 Workshop(Gameplay *Settings, Team *head) {
   printf("[3] Fishing Net - 2 Wood, 2 Rope\n");
   printf("[4] Cistern - 4 Wood, 1 Rope\n");
   printf("Select one of the options above: ");
-  if (scanf("%d", &option) != 1) { // Modified: invalid input check
+  if (scanf("%d", &option) != 1) { 
     clear_input();
     return 0;
   }
@@ -453,7 +448,7 @@ i32 Workshop(Gameplay *Settings, Team *head) {
     }
     i32 id;
     printf("Which castaway (number)? ");
-    if (scanf("%d", &id) != 1) { // Modified: invalid input check
+    if (scanf("%d", &id) != 1) { 
       clear_input();
       return 0;
     }
@@ -514,7 +509,6 @@ i32 Workshop(Gameplay *Settings, Team *head) {
   return 0;
 }
 
-// Modified: added expedition (map + events)
 static void press_key() {
   char key;
   printf("Press any key to continue ");
@@ -531,7 +525,7 @@ void expedition(Gameplay *Settings, Team *head, char mapa[MAP_SIZE][MAP_SIZE],
     }
   }
   printf("Which castaway goes on the expedition? ");
-  if (scanf("%d", &id) != 1) { // Modified: invalid input check
+  if (scanf("%d", &id) != 1) { 
     clear_input();
     id = 0;
   }
@@ -545,11 +539,18 @@ void expedition(Gameplay *Settings, Team *head, char mapa[MAP_SIZE][MAP_SIZE],
     return;
   }
 
+  if (castaway->Castaway_health < 3) {
+    printf("Castaway %d is too weak to go on an expedition (%d health).\n",
+           castaway->Castaway_Id, castaway->Castaway_health);
+    press_key();
+    return;
+  }
+
   i32 fila = MAP_SIZE / 2;
   i32 col = MAP_SIZE / 2;
   i32 pasos = MAX_STEPS;
   b8 on_expedition = true;
-  b8 redraw = true; // false: keep the last message on screen, no pause
+  b8 redraw = true; 
 
   while (pasos > 0 && on_expedition) {
     if (redraw) {
@@ -630,7 +631,7 @@ void expedition(Gameplay *Settings, Team *head, char mapa[MAP_SIZE][MAP_SIZE],
       break;
     }
     visto[fila][col] = VISITED;
-    // Cave, Den and Shipwreck stay open until the item is found
+    
     if ((mapa[fila][col] == CAVE && !Settings->Lighthouse_lens) ||
         (mapa[fila][col] == DEN && !Settings->Lighthouse_key) ||
         (mapa[fila][col] == SHIPWRECK && !Settings->Lighthouse_oil)) {
